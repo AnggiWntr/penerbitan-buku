@@ -3,10 +3,33 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Penerbit Nusantara — Terbitkan Karya Terbaik Anda</title>
+    <title>NusaKata — Penerbit & Toko Buku</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
     <style>
-      @import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap");
-
+      :root {
+        --green-900: #0d2818;
+        --green-800: #14401f;
+        --green-700: #1a5c2a;
+        --green-600: #237a38;
+        --green-500: #2d9a47;
+        --green-400: #4db86a;
+        --green-200: #b6e8c4;
+        --green-100: #e4f7ea;
+        --green-50: #f2fbf5;
+        --cream: #faf8f3;
+        --text-dark: #1a1a1a;
+        --text-mid: #4a4a4a;
+        --text-light: #7a7a7a;
+        --white: #ffffff;
+        --radius: 12px;
+        --shadow: 0 4px 24px rgba(13, 40, 24, 0.1);
+        --shadow-sm: 0 2px 10px rgba(13, 40, 24, 0.08);
+      }
       *,
       *::before,
       *::after {
@@ -14,342 +37,321 @@
         margin: 0;
         padding: 0;
       }
-
-      :root {
-        --green-900: #0d2b1e;
-        --green-800: #14422d;
-        --green-700: #1a5c3c;
-        --green-600: #217a4f;
-        --green-500: #2a9d6d;
-        --green-400: #4db888;
-        --green-200: #b6e8d3;
-        --green-100: #e0f5ed;
-        --green-50: #f2fbf7;
-        --cream: #faf8f3;
-        --sand: #f0ece0;
-        --gray-700: #374151;
-        --gray-500: #6b7280;
-        --gray-300: #d1d5db;
-        --gray-100: #f3f4f6;
-        --white: #ffffff;
-        --shadow-sm: 0 2px 8px rgba(13, 43, 30, 0.08);
-        --shadow-md: 0 6px 24px rgba(13, 43, 30, 0.12);
-        --shadow-lg: 0 16px 48px rgba(13, 43, 30, 0.16);
-        --radius: 14px;
-        --radius-sm: 8px;
-        --transition: 0.28s cubic-bezier(0.4, 0, 0.2, 1);
-        --font-display: "Playfair Display", Georgia, serif;
-        --font-body: "DM Sans", system-ui, sans-serif;
-      }
-
       html {
         scroll-behavior: smooth;
       }
-
       body {
-        font-family: var(--font-body);
+        font-family: "DM Sans", sans-serif;
         background: var(--cream);
-        color: var(--gray-700);
-        line-height: 1.65;
-        overflow-x: hidden;
+        color: var(--text-dark);
+        font-size: 15px;
+        line-height: 1.6;
       }
 
-      /* ── CONTAINER ── */
-      .container {
-        max-width: 1160px;
-        margin: 0 auto;
-        padding: 0 20px;
+      /* ── TOPBAR ── */
+      .topbar {
+        background: var(--green-800);
+        color: var(--green-200);
+        font-size: 12px;
+        text-align: center;
+        padding: 7px 16px;
+        letter-spacing: 0.4px;
       }
 
       /* ── NAVBAR ── */
-      .navbar {
+      nav {
         position: sticky;
         top: 0;
-        z-index: 900;
-        background: rgba(250, 248, 243, 0.92);
-        backdrop-filter: blur(14px);
-        border-bottom: 1px solid rgba(42, 157, 109, 0.12);
-        transition: box-shadow var(--transition);
+        z-index: 999;
+        background: var(--white);
+        border-bottom: 1px solid #e6ede8;
+        padding: 0 20px;
+        box-shadow: var(--shadow-sm);
       }
-      .navbar.scrolled {
-        box-shadow: var(--shadow-md);
-      }
-
       .nav-inner {
+        max-width: 1100px;
+        margin: 0 auto;
         display: flex;
         align-items: center;
         justify-content: space-between;
-        height: 68px;
+        height: 62px;
+        gap: 12px;
       }
-
       .logo {
-        font-family: var(--font-display);
-        font-size: 1.35rem;
-        font-weight: 700;
-        color: var(--green-800);
-        text-decoration: none;
-        letter-spacing: -0.3px;
         display: flex;
         align-items: center;
-        gap: 8px;
+        gap: 10px;
+        text-decoration: none;
+        flex-shrink: 0;
       }
-      .logo-leaf {
-        width: 32px;
-        height: 32px;
+      .logo-icon {
+        width: 36px;
+        height: 36px;
         background: var(--green-600);
-        border-radius: 50% 50% 50% 0;
+        border-radius: 8px;
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: 0.9rem;
       }
-
+      .logo-icon svg {
+        width: 20px;
+        height: 20px;
+        fill: white;
+      }
+      .logo-text {
+        font-family: "Lora", serif;
+        font-size: 19px;
+        font-weight: 600;
+        color: var(--green-800);
+      }
+      .logo-text span {
+        color: var(--green-500);
+      }
       .nav-links {
         display: flex;
-        gap: 2px;
+        gap: 4px;
+        align-items: center;
         list-style: none;
       }
       .nav-links a {
-        display: block;
-        padding: 6px 14px;
-        font-size: 0.9rem;
-        font-weight: 500;
-        color: var(--gray-700);
         text-decoration: none;
-        border-radius: 50px;
-        transition:
-          background var(--transition),
-          color var(--transition);
+        color: var(--text-mid);
+        font-size: 14px;
+        font-weight: 500;
+        padding: 6px 12px;
+        border-radius: 8px;
+        transition: all 0.2s;
       }
       .nav-links a:hover {
         background: var(--green-100);
         color: var(--green-700);
       }
-
-      .nav-right {
+      .nav-actions {
         display: flex;
         align-items: center;
-        gap: 10px;
+        gap: 8px;
       }
-
-      .cart-btn {
-        position: relative;
-        background: var(--green-600);
-        color: var(--white);
+      .btn-icon {
+        width: 38px;
+        height: 38px;
         border: none;
-        border-radius: 50px;
-        padding: 8px 18px 8px 14px;
-        font-family: var(--font-body);
-        font-size: 0.875rem;
-        font-weight: 600;
+        background: none;
         cursor: pointer;
+        border-radius: 8px;
         display: flex;
         align-items: center;
-        gap: 6px;
-        transition:
-          background var(--transition),
-          transform var(--transition);
+        justify-content: center;
+        color: var(--text-mid);
+        transition: all 0.2s;
+        position: relative;
       }
-      .cart-btn:hover {
-        background: var(--green-700);
-        transform: translateY(-1px);
+      .btn-icon:hover {
+        background: var(--green-100);
+        color: var(--green-700);
       }
-      .cart-count {
-        position: absolute;
-        top: -7px;
-        right: -7px;
-        background: #e84a2f;
-        color: var(--white);
-        font-size: 0.68rem;
-        font-weight: 700;
+      .btn-icon svg {
         width: 20px;
         height: 20px;
+      }
+      .badge {
+        position: absolute;
+        top: 4px;
+        right: 4px;
+        background: var(--green-500);
+        color: white;
+        font-size: 10px;
+        font-weight: 600;
+        width: 16px;
+        height: 16px;
         border-radius: 50%;
         display: flex;
         align-items: center;
         justify-content: center;
-        border: 2px solid var(--cream);
-        transition: transform var(--transition);
       }
-      .cart-count.bounce {
-        animation: bounce 0.4s ease;
+      .btn-primary {
+        background: var(--green-600);
+        color: white;
+        border: none;
+        padding: 8px 18px;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
       }
-      @keyframes bounce {
-        0%,
-        100% {
-          transform: scale(1);
-        }
-        50% {
-          transform: scale(1.4);
-        }
+      .btn-primary:hover {
+        background: var(--green-700);
+        transform: translateY(-1px);
       }
-
       .hamburger {
         display: none;
-        flex-direction: column;
-        gap: 5px;
         background: none;
         border: none;
         cursor: pointer;
         padding: 6px;
+        border-radius: 8px;
+        color: var(--text-mid);
       }
-      .hamburger span {
-        display: block;
-        width: 24px;
-        height: 2px;
-        background: var(--green-800);
-        border-radius: 2px;
-        transition:
-          transform var(--transition),
-          opacity var(--transition);
-      }
-      .hamburger.open span:nth-child(1) {
-        transform: translateY(7px) rotate(45deg);
-      }
-      .hamburger.open span:nth-child(2) {
-        opacity: 0;
-      }
-      .hamburger.open span:nth-child(3) {
-        transform: translateY(-7px) rotate(-45deg);
+      .hamburger svg {
+        width: 22px;
+        height: 22px;
       }
 
+      /* Mobile Menu */
       .mobile-menu {
         display: none;
-        flex-direction: column;
-        gap: 4px;
-        padding: 12px 20px 18px;
-        border-top: 1px solid var(--green-100);
-        background: var(--cream);
+        background: white;
+        border-bottom: 1px solid #e6ede8;
+        padding: 12px 20px 20px;
       }
       .mobile-menu.open {
-        display: flex;
+        display: block;
       }
       .mobile-menu a {
-        padding: 10px 14px;
-        font-weight: 500;
-        color: var(--gray-700);
+        display: block;
+        padding: 10px 4px;
         text-decoration: none;
-        border-radius: var(--radius-sm);
-        transition: background var(--transition);
+        color: var(--text-mid);
+        font-weight: 500;
+        border-bottom: 1px solid #f0f0f0;
+        font-size: 15px;
       }
-      .mobile-menu a:hover {
-        background: var(--green-100);
-        color: var(--green-700);
+      .mobile-menu a:last-child {
+        border-bottom: none;
       }
 
       /* ── HERO ── */
       .hero {
-        position: relative;
-        overflow: hidden;
         background: linear-gradient(
           135deg,
           var(--green-900) 0%,
           var(--green-700) 60%,
           var(--green-500) 100%
         );
-        padding: 100px 0 80px;
-        color: var(--white);
+        padding: 64px 20px 80px;
+        position: relative;
+        overflow: hidden;
       }
       .hero::before {
         content: "";
         position: absolute;
         inset: 0;
-        background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        background-image:
+          radial-gradient(
+            circle at 70% 20%,
+            rgba(255, 255, 255, 0.05) 0%,
+            transparent 50%
+          ),
+          radial-gradient(
+            circle at 10% 80%,
+            rgba(255, 255, 255, 0.04) 0%,
+            transparent 40%
+          );
       }
-      .hero-grid {
+      .hero-inner {
+        max-width: 1100px;
+        margin: 0 auto;
         display: grid;
         grid-template-columns: 1fr 1fr;
+        gap: 48px;
         align-items: center;
-        gap: 60px;
         position: relative;
+        z-index: 1;
       }
-      .hero-badge {
+      .hero-tag {
         display: inline-flex;
         align-items: center;
         gap: 6px;
         background: rgba(255, 255, 255, 0.12);
-        border: 1px solid rgba(255, 255, 255, 0.2);
         color: var(--green-200);
-        font-size: 0.8rem;
+        font-size: 12px;
         font-weight: 600;
-        letter-spacing: 0.06em;
+        padding: 5px 12px;
+        border-radius: 20px;
+        letter-spacing: 0.5px;
         text-transform: uppercase;
-        padding: 5px 14px;
-        border-radius: 50px;
         margin-bottom: 20px;
       }
       .hero h1 {
-        font-family: var(--font-display);
-        font-size: clamp(2.2rem, 5vw, 3.4rem);
-        font-weight: 700;
-        line-height: 1.18;
-        margin-bottom: 20px;
-        color: var(--white);
+        font-family: "Lora", serif;
+        font-size: clamp(28px, 5vw, 46px);
+        color: white;
+        line-height: 1.2;
+        margin-bottom: 16px;
       }
       .hero h1 em {
+        color: var(--green-300, #74cc8e);
         font-style: italic;
-        color: var(--green-200);
       }
       .hero p {
-        font-size: 1.05rem;
-        color: rgba(255, 255, 255, 0.8);
+        color: rgba(255, 255, 255, 0.75);
+        font-size: 15px;
+        line-height: 1.7;
+        margin-bottom: 32px;
         max-width: 440px;
-        margin-bottom: 36px;
       }
-      .hero-ctas {
+      .hero-cta {
         display: flex;
         gap: 12px;
         flex-wrap: wrap;
       }
-
-      .btn-primary {
-        background: var(--white);
-        color: var(--green-800);
+      .btn-white {
+        background: white;
+        color: var(--green-700);
         border: none;
-        border-radius: 50px;
-        padding: 13px 30px;
-        font-family: var(--font-body);
-        font-size: 0.95rem;
-        font-weight: 700;
-        cursor: pointer;
-        text-decoration: none;
-        display: inline-block;
-        transition:
-          transform var(--transition),
-          box-shadow var(--transition),
-          background var(--transition);
-        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
-      }
-      .btn-primary:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
-        background: var(--green-50);
-      }
-
-      .btn-outline {
-        background: transparent;
-        color: var(--white);
-        border: 2px solid rgba(255, 255, 255, 0.4);
-        border-radius: 50px;
-        padding: 11px 28px;
-        font-family: var(--font-body);
-        font-size: 0.95rem;
+        padding: 12px 24px;
+        border-radius: 10px;
+        font-size: 14px;
         font-weight: 600;
         cursor: pointer;
+        transition: all 0.2s;
         text-decoration: none;
-        display: inline-block;
-        transition:
-          border-color var(--transition),
-          background var(--transition),
-          transform var(--transition);
       }
-      .btn-outline:hover {
-        border-color: var(--white);
-        background: rgba(255, 255, 255, 0.1);
+      .btn-white:hover {
+        background: var(--green-100);
         transform: translateY(-2px);
       }
+      .btn-outline-white {
+        background: transparent;
+        color: white;
+        border: 1.5px solid rgba(255, 255, 255, 0.4);
+        padding: 12px 24px;
+        border-radius: 10px;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s;
+        text-decoration: none;
+      }
+      .btn-outline-white:hover {
+        border-color: white;
+        background: rgba(255, 255, 255, 0.08);
+      }
+      .hero-stats {
+        display: flex;
+        gap: 32px;
+        margin-top: 40px;
+      }
+      .stat-item {
+        color: white;
+      }
+      .stat-num {
+        font-family: "Lora", serif;
+        font-size: 28px;
+        font-weight: 600;
+        line-height: 1;
+        color: var(--green-200);
+      }
+      .stat-label {
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.6);
+        margin-top: 2px;
+      }
 
-      /* hero visual */
+      /* Hero Books Visual */
       .hero-visual {
         display: flex;
         justify-content: center;
@@ -357,1607 +359,1712 @@
       }
       .books-stack {
         position: relative;
-        width: 260px;
+        width: 280px;
         height: 320px;
       }
-      .book-3d {
+      .book-card-hero {
         position: absolute;
-        border-radius: 4px 8px 8px 4px;
-        box-shadow: -4px 4px 20px rgba(0, 0, 0, 0.4);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-family: var(--font-display);
-        font-size: 0.75rem;
-        font-weight: 600;
-        color: var(--white);
-        text-align: center;
-        padding: 10px;
-        writing-mode: horizontal-tb;
-        transition: transform 0.6s ease;
+        border-radius: 10px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+        overflow: hidden;
       }
-      .book-3d:nth-child(1) {
+      .book-card-hero:nth-child(1) {
         width: 160px;
-        height: 210px;
-        background: linear-gradient(145deg, #3a7d5a, #1a5c3c);
-        top: 30px;
-        left: 20px;
-        transform: rotate(-6deg);
-      }
-      .book-3d:nth-child(2) {
-        width: 155px;
-        height: 200px;
-        background: linear-gradient(145deg, #c5a55a, #9c7a30);
+        height: 220px;
+        background: linear-gradient(145deg, #e8d5b0, #c9a96e);
         top: 20px;
-        left: 70px;
-        transform: rotate(3deg);
+        left: 60px;
+        z-index: 3;
+        transform: rotate(-3deg);
       }
-      .book-3d:nth-child(3) {
-        width: 150px;
+      .book-card-hero:nth-child(2) {
+        width: 148px;
+        height: 205px;
+        background: linear-gradient(145deg, #a8d8b8, #5aab78);
+        top: 55px;
+        left: 100px;
+        z-index: 2;
+        transform: rotate(5deg);
+      }
+      .book-card-hero:nth-child(3) {
+        width: 140px;
         height: 195px;
-        background: linear-gradient(145deg, #5b7fa6, #2d5278);
-        top: 50px;
-        left: 110px;
-        transform: rotate(8deg);
+        background: linear-gradient(145deg, #b8cce8, #6b9fd4);
+        top: 85px;
+        left: 40px;
+        z-index: 1;
+        transform: rotate(-7deg);
       }
-      .books-stack:hover .book-3d:nth-child(1) {
-        transform: rotate(-10deg) translateY(-10px);
+      .book-spine {
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 18px;
+        background: rgba(0, 0, 0, 0.2);
       }
-      .books-stack:hover .book-3d:nth-child(2) {
-        transform: rotate(0deg) translateY(-20px);
-      }
-      .books-stack:hover .book-3d:nth-child(3) {
-        transform: rotate(12deg) translateY(-10px);
-      }
-
-      .hero-stats {
-        display: flex;
-        gap: 32px;
-        margin-top: 48px;
-      }
-      .stat {
-        text-align: left;
-      }
-      .stat-num {
-        font-family: var(--font-display);
-        font-size: 2rem;
-        font-weight: 700;
-        color: var(--green-200);
-        line-height: 1;
-      }
-      .stat-label {
-        font-size: 0.78rem;
-        color: rgba(255, 255, 255, 0.65);
-        margin-top: 2px;
-      }
-
-      /* ── SECTION BASE ── */
-      section {
-        padding: 80px 0;
-      }
-      .section-label {
-        display: inline-block;
-        font-size: 0.75rem;
-        font-weight: 700;
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
-        color: var(--green-600);
-        margin-bottom: 10px;
-      }
-      .section-title {
-        font-family: var(--font-display);
-        font-size: clamp(1.8rem, 3.5vw, 2.5rem);
-        font-weight: 700;
-        color: var(--green-900);
-        line-height: 1.2;
-        margin-bottom: 14px;
-      }
-      .section-sub {
-        color: var(--gray-500);
-        font-size: 1rem;
-        max-width: 520px;
-      }
-
-      /* ── SERVICES ── */
-      #services {
-        background: var(--white);
-      }
-      .services-header {
-        text-align: center;
-        margin-bottom: 52px;
-      }
-      .services-header .section-sub {
-        margin: 0 auto;
-      }
-
-      .services-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-        gap: 24px;
-      }
-      .service-card {
-        background: var(--cream);
-        border: 1px solid var(--green-100);
-        border-radius: var(--radius);
-        padding: 32px 28px;
-        transition:
-          transform var(--transition),
-          box-shadow var(--transition),
-          border-color var(--transition);
-        cursor: default;
-      }
-      .service-card:hover {
-        transform: translateY(-6px);
-        box-shadow: var(--shadow-lg);
-        border-color: var(--green-300);
-      }
-      .service-icon {
-        width: 54px;
-        height: 54px;
-        background: var(--green-100);
-        border-radius: 14px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 1.6rem;
-        margin-bottom: 20px;
-        transition: background var(--transition);
-      }
-      .service-card:hover .service-icon {
-        background: var(--green-200);
-      }
-      .service-card h3 {
-        font-family: var(--font-display);
-        font-size: 1.15rem;
+      .book-title-mock {
+        padding: 20px 20px 20px 28px;
+        font-family: "Lora", serif;
+        font-size: 13px;
+        color: rgba(0, 0, 0, 0.6);
         font-weight: 600;
-        color: var(--green-900);
-        margin-bottom: 10px;
       }
-      .service-card p {
-        font-size: 0.88rem;
-        color: var(--gray-500);
-        line-height: 1.6;
+      .book-cover-pattern {
+        height: 80px;
+        background: repeating-linear-gradient(
+          45deg,
+          rgba(255, 255, 255, 0.1) 0,
+          rgba(255, 255, 255, 0.1) 2px,
+          transparent 2px,
+          transparent 10px
+        );
+        margin: 0 18px;
+        border-radius: 4px;
       }
 
-      /* ── CATALOG ── */
-      #catalog {
-        background: var(--green-50);
+      /* ── SEARCH BAR ── */
+      .search-section {
+        background: white;
+        padding: 20px;
+        border-bottom: 1px solid #e6ede8;
       }
-      .catalog-header {
+      .search-inner {
+        max-width: 700px;
+        margin: 0 auto;
         display: flex;
-        align-items: flex-end;
-        justify-content: space-between;
-        margin-bottom: 40px;
-        flex-wrap: wrap;
-        gap: 16px;
+        gap: 0;
+        border: 2px solid var(--green-200);
+        border-radius: 12px;
+        overflow: hidden;
+        transition: border-color 0.2s;
       }
-      .catalog-filter {
+      .search-inner:focus-within {
+        border-color: var(--green-500);
+      }
+      .search-inner select {
+        border: none;
+        outline: none;
+        padding: 0 16px;
+        background: var(--green-50);
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--green-700);
+        cursor: pointer;
+        border-right: 1px solid var(--green-200);
+        min-width: 130px;
+      }
+      .search-inner input {
+        flex: 1;
+        border: none;
+        outline: none;
+        padding: 12px 16px;
+        font-family: inherit;
+        font-size: 14px;
+        color: var(--text-dark);
+        background: white;
+      }
+      .search-inner input::placeholder {
+        color: var(--text-light);
+      }
+      .search-btn {
+        background: var(--green-600);
+        color: white;
+        border: none;
+        cursor: pointer;
+        padding: 0 20px;
+        font-size: 14px;
+        font-weight: 600;
+        transition: background 0.2s;
+      }
+      .search-btn:hover {
+        background: var(--green-700);
+      }
+
+      /* ── CATEGORY PILLS ── */
+      .categories {
+        padding: 20px;
+        background: white;
+        border-bottom: 1px solid #f0f0f0;
+      }
+      .categories-inner {
+        max-width: 1100px;
+        margin: 0 auto;
         display: flex;
         gap: 8px;
-        flex-wrap: wrap;
+        overflow-x: auto;
+        padding-bottom: 4px;
+        scrollbar-width: none;
       }
-      .filter-btn {
-        background: var(--white);
-        color: var(--gray-700);
-        border: 1px solid var(--gray-300);
-        border-radius: 50px;
-        padding: 6px 16px;
-        font-size: 0.82rem;
+      .categories-inner::-webkit-scrollbar {
+        display: none;
+      }
+      .cat-pill {
+        flex-shrink: 0;
+        padding: 7px 16px;
+        border-radius: 20px;
+        font-size: 13px;
         font-weight: 500;
         cursor: pointer;
-        font-family: var(--font-body);
-        transition:
-          background var(--transition),
-          color var(--transition),
-          border-color var(--transition);
+        transition: all 0.2s;
+        border: 1.5px solid var(--green-200);
+        color: var(--green-700);
+        background: white;
+        text-decoration: none;
+        white-space: nowrap;
       }
-      .filter-btn.active,
-      .filter-btn:hover {
+      .cat-pill:hover,
+      .cat-pill.active {
         background: var(--green-600);
-        color: var(--white);
+        color: white;
         border-color: var(--green-600);
       }
 
-      .books-grid {
+      /* ── SECTION COMMON ── */
+      section {
+        padding: 56px 20px;
+      }
+      .section-inner {
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+      .section-header {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        margin-bottom: 32px;
+        gap: 12px;
+      }
+      .section-title {
+        font-family: "Lora", serif;
+        font-size: clamp(20px, 3vw, 26px);
+        color: var(--green-900);
+      }
+      .section-title span {
+        color: var(--green-500);
+      }
+      .section-sub {
+        font-size: 13px;
+        color: var(--text-light);
+        margin-top: 4px;
+      }
+      .view-all {
+        color: var(--green-600);
+        font-size: 13px;
+        font-weight: 600;
+        text-decoration: none;
+        white-space: nowrap;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        transition: gap 0.2s;
+      }
+      .view-all:hover {
+        gap: 8px;
+      }
+
+      /* ── BOOK GRID ── */
+      .book-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
-        gap: 24px;
+        grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+        gap: 20px;
       }
       .book-card {
-        background: var(--white);
+        background: white;
         border-radius: var(--radius);
         overflow: hidden;
         box-shadow: var(--shadow-sm);
-        border: 1px solid rgba(0, 0, 0, 0.04);
-        transition:
-          transform var(--transition),
-          box-shadow var(--transition);
-        display: flex;
-        flex-direction: column;
+        transition: all 0.25s;
+        cursor: pointer;
+        text-decoration: none;
+        color: inherit;
+        display: block;
       }
       .book-card:hover {
-        transform: translateY(-6px);
-        box-shadow: var(--shadow-lg);
+        transform: translateY(-4px);
+        box-shadow: var(--shadow);
       }
-
       .book-cover {
         width: 100%;
         aspect-ratio: 3/4;
         object-fit: cover;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-family: var(--font-display);
-        font-size: 1rem;
-        font-weight: 600;
-        color: var(--white);
-        text-align: center;
-        padding: 16px;
+        display: block;
+        background: var(--green-100);
         position: relative;
         overflow: hidden;
       }
-      .book-cover::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background: linear-gradient(
-          to bottom,
-          transparent 50%,
-          rgba(0, 0, 0, 0.35) 100%
-        );
-      }
-      .book-cover-text {
-        position: relative;
-        z-index: 1;
-      }
-
-      .book-info {
-        padding: 16px;
-        flex: 1;
+      .book-cover-bg {
+        width: 100%;
+        height: 100%;
         display: flex;
         flex-direction: column;
+        justify-content: space-between;
+        padding: 16px;
       }
-      .book-category {
-        font-size: 0.7rem;
-        font-weight: 700;
+      .cover-genre {
+        font-size: 9px;
         text-transform: uppercase;
-        letter-spacing: 0.08em;
-        color: var(--green-600);
-        margin-bottom: 5px;
+        letter-spacing: 1px;
+        font-weight: 700;
+        color: rgba(255, 255, 255, 0.8);
+        background: rgba(0, 0, 0, 0.2);
+        display: inline-block;
+        padding: 3px 8px;
+        border-radius: 4px;
+        align-self: flex-start;
       }
-      .book-title {
-        font-family: var(--font-display);
-        font-size: 0.95rem;
+      .cover-title {
+        font-family: "Lora", serif;
+        font-size: 14px;
         font-weight: 600;
-        color: var(--green-900);
-        margin-bottom: 4px;
+        color: white;
         line-height: 1.3;
+        text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+      }
+      .cover-author {
+        font-size: 11px;
+        color: rgba(255, 255, 255, 0.75);
+        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+      }
+      .book-info {
+        padding: 12px 14px 14px;
+      }
+      .book-name {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--text-dark);
+        line-height: 1.4;
+        margin-bottom: 2px;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
       }
       .book-author {
-        font-size: 0.78rem;
-        color: var(--gray-500);
-        margin-bottom: 14px;
-      }
-      .book-footer {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        margin-top: auto;
-      }
-      .book-price {
-        font-size: 1rem;
-        font-weight: 700;
-        color: var(--green-700);
-      }
-
-      .add-cart-btn {
-        background: var(--green-600);
-        color: var(--white);
-        border: none;
-        border-radius: 50px;
-        padding: 7px 14px;
-        font-size: 0.78rem;
-        font-weight: 600;
-        cursor: pointer;
-        font-family: var(--font-body);
-        transition:
-          background var(--transition),
-          transform var(--transition);
-      }
-      .add-cart-btn:hover {
-        background: var(--green-700);
-        transform: scale(1.05);
-      }
-      .add-cart-btn:active {
-        transform: scale(0.96);
-      }
-      .add-cart-btn.added {
-        background: var(--green-400);
-      }
-
-      /* ── CART MODAL ── */
-      .cart-overlay {
-        position: fixed;
-        inset: 0;
-        background: rgba(13, 43, 30, 0.45);
-        z-index: 1000;
-        opacity: 0;
-        pointer-events: none;
-        transition: opacity var(--transition);
-        backdrop-filter: blur(3px);
-      }
-      .cart-overlay.open {
-        opacity: 1;
-        pointer-events: all;
-      }
-
-      .cart-drawer {
-        position: fixed;
-        top: 0;
-        right: 0;
-        bottom: 0;
-        width: min(420px, 100vw);
-        background: var(--white);
-        z-index: 1001;
-        transform: translateX(100%);
-        transition: transform 0.36s cubic-bezier(0.4, 0, 0.2, 1);
-        display: flex;
-        flex-direction: column;
-        box-shadow: -8px 0 40px rgba(0, 0, 0, 0.2);
-      }
-      .cart-drawer.open {
-        transform: translateX(0);
-      }
-
-      .cart-header {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding: 24px;
-        border-bottom: 1px solid var(--green-100);
-        background: var(--green-900);
-        color: var(--white);
-      }
-      .cart-header h2 {
-        font-family: var(--font-display);
-        font-size: 1.2rem;
-      }
-      .cart-close {
-        background: rgba(255, 255, 255, 0.15);
-        border: none;
-        color: var(--white);
-        width: 36px;
-        height: 36px;
-        border-radius: 50%;
-        font-size: 1.1rem;
-        cursor: pointer;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        transition: background var(--transition);
-      }
-      .cart-close:hover {
-        background: rgba(255, 255, 255, 0.25);
-      }
-
-      .cart-items {
-        flex: 1;
-        overflow-y: auto;
-        padding: 16px 24px;
-      }
-      .cart-empty {
-        text-align: center;
-        padding: 60px 20px;
-        color: var(--gray-500);
-      }
-      .cart-empty .empty-icon {
-        font-size: 3rem;
-        margin-bottom: 12px;
-      }
-      .cart-empty p {
-        font-size: 0.9rem;
-      }
-
-      .cart-item {
-        display: flex;
-        gap: 14px;
-        padding: 16px 0;
-        border-bottom: 1px solid var(--green-50);
-        animation: slideIn 0.25s ease;
-      }
-      @keyframes slideIn {
-        from {
-          opacity: 0;
-          transform: translateX(20px);
-        }
-        to {
-          opacity: 1;
-          transform: none;
-        }
-      }
-
-      .cart-item-img {
-        width: 58px;
-        height: 76px;
-        border-radius: 6px;
-        flex-shrink: 0;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 0.5rem;
-        font-family: var(--font-display);
-        color: var(--white);
-        font-weight: 700;
-        text-align: center;
-        padding: 4px;
-      }
-      .cart-item-info {
-        flex: 1;
-        min-width: 0;
-      }
-      .cart-item-title {
-        font-size: 0.88rem;
-        font-weight: 600;
-        color: var(--green-900);
-        margin-bottom: 2px;
-      }
-      .cart-item-author {
-        font-size: 0.75rem;
-        color: var(--gray-500);
+        font-size: 12px;
+        color: var(--text-light);
         margin-bottom: 8px;
       }
-      .cart-item-row {
+      .book-price-row {
         display: flex;
         align-items: center;
         justify-content: space-between;
       }
-      .cart-item-price {
-        font-size: 0.9rem;
+      .book-price {
+        font-size: 14px;
         font-weight: 700;
         color: var(--green-700);
       }
-
-      .qty-ctrl {
-        display: flex;
-        align-items: center;
-        gap: 8px;
+      .price-old {
+        font-size: 11px;
+        color: var(--text-light);
+        text-decoration: line-through;
+        margin-right: 4px;
       }
-      .qty-btn {
-        width: 28px;
-        height: 28px;
-        border-radius: 50%;
-        border: 1.5px solid var(--green-200);
-        background: var(--white);
-        color: var(--green-700);
-        font-size: 1rem;
-        cursor: pointer;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        transition:
-          background var(--transition),
-          border-color var(--transition);
-        font-family: var(--font-body);
-        line-height: 1;
-      }
-      .qty-btn:hover {
-        background: var(--green-100);
-        border-color: var(--green-400);
-      }
-      .qty-num {
-        font-size: 0.88rem;
-        font-weight: 600;
-        min-width: 18px;
-        text-align: center;
-      }
-
-      .cart-remove {
-        background: none;
-        border: none;
-        color: var(--gray-300);
-        cursor: pointer;
-        font-size: 1rem;
-        transition: color var(--transition);
-      }
-      .cart-remove:hover {
-        color: #e84a2f;
-      }
-
-      .cart-footer {
-        padding: 20px 24px;
-        border-top: 1px solid var(--green-100);
-        background: var(--green-50);
-      }
-      .cart-subtotal {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-bottom: 16px;
-      }
-      .cart-subtotal span {
-        font-size: 0.9rem;
-        color: var(--gray-500);
-      }
-      .cart-subtotal strong {
-        font-size: 1.2rem;
-        font-weight: 700;
-        color: var(--green-900);
-      }
-
-      .checkout-btn {
-        width: 100%;
+      .btn-cart {
+        width: 30px;
+        height: 30px;
         background: var(--green-600);
-        color: var(--white);
+        color: white;
         border: none;
-        border-radius: var(--radius-sm);
-        padding: 14px;
-        font-family: var(--font-body);
-        font-size: 0.95rem;
-        font-weight: 700;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
         cursor: pointer;
-        transition:
-          background var(--transition),
-          transform var(--transition);
+        transition: all 0.2s;
+        flex-shrink: 0;
       }
-      .checkout-btn:hover {
+      .btn-cart:hover {
         background: var(--green-700);
-        transform: translateY(-1px);
+        transform: scale(1.1);
       }
-
-      /* ── ABOUT ── */
-      #about {
-        background: var(--white);
+      .btn-cart svg {
+        width: 14px;
+        height: 14px;
       }
-      .about-grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 64px;
-        align-items: center;
-      }
-      .about-visual {
-        position: relative;
-      }
-      .about-img-wrap {
-        background: linear-gradient(135deg, var(--green-800), var(--green-600));
-        border-radius: var(--radius);
-        aspect-ratio: 4/3;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        overflow: hidden;
-      }
-      .about-pattern {
-        font-size: 6rem;
-        opacity: 0.15;
+      .badge-new {
         position: absolute;
+        top: 10px;
+        right: 10px;
+        background: var(--green-500);
+        color: white;
+        font-size: 10px;
+        font-weight: 700;
+        padding: 3px 8px;
+        border-radius: 4px;
+        letter-spacing: 0.5px;
       }
-      .about-stats-card {
+      .badge-sale {
         position: absolute;
-        bottom: -20px;
-        right: -20px;
-        background: var(--white);
-        border-radius: var(--radius);
-        padding: 20px 24px;
-        box-shadow: var(--shadow-lg);
-        border: 1px solid var(--green-100);
+        top: 10px;
+        right: 10px;
+        background: #e74c3c;
+        color: white;
+        font-size: 10px;
+        font-weight: 700;
+        padding: 3px 8px;
+        border-radius: 4px;
       }
-      .about-stats-card .stat-num {
-        font-size: 1.6rem;
-      }
-      .about-stats-card .stat-label {
-        font-size: 0.75rem;
-      }
-
-      .about-content .section-sub {
-        margin-bottom: 24px;
-      }
-      .about-features {
-        list-style: none;
-        display: flex;
-        flex-direction: column;
-        gap: 14px;
-      }
-      .about-features li {
-        display: flex;
-        gap: 12px;
-        align-items: flex-start;
-        font-size: 0.9rem;
-        color: var(--gray-700);
-      }
-      .check-icon {
-        width: 22px;
-        height: 22px;
-        background: var(--green-100);
-        border-radius: 50%;
+      .rating {
         display: flex;
         align-items: center;
-        justify-content: center;
-        font-size: 0.7rem;
-        color: var(--green-600);
-        flex-shrink: 0;
-        margin-top: 1px;
-      }
-
-      /* ── CONTACT ── */
-      #contact {
-        background: var(--green-50);
-      }
-      .contact-grid {
-        display: grid;
-        grid-template-columns: 1fr 1.4fr;
-        gap: 60px;
-        align-items: start;
-      }
-      .contact-info h3 {
-        font-family: var(--font-display);
-        font-size: 1.5rem;
-        color: var(--green-900);
-        margin-bottom: 14px;
-      }
-      .contact-info p {
-        color: var(--gray-500);
-        font-size: 0.9rem;
-        margin-bottom: 28px;
-      }
-      .contact-detail {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        margin-bottom: 14px;
-        font-size: 0.88rem;
-        color: var(--gray-700);
-      }
-      .contact-detail-icon {
-        width: 38px;
-        height: 38px;
-        background: var(--green-100);
-        border-radius: 10px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 1rem;
-        flex-shrink: 0;
-      }
-
-      .contact-form {
-        background: var(--white);
-        border-radius: var(--radius);
-        padding: 36px;
-        box-shadow: var(--shadow-md);
-        border: 1px solid var(--green-100);
-      }
-      .form-group {
-        margin-bottom: 20px;
-      }
-      .form-group label {
-        display: block;
-        font-size: 0.82rem;
-        font-weight: 600;
-        color: var(--green-800);
+        gap: 3px;
+        font-size: 11px;
+        color: #f0a500;
         margin-bottom: 6px;
       }
-      .form-group input,
-      .form-group textarea {
-        width: 100%;
-        border: 1.5px solid var(--gray-300);
-        border-radius: var(--radius-sm);
-        padding: 11px 14px;
-        font-family: var(--font-body);
-        font-size: 0.9rem;
-        color: var(--gray-700);
-        background: var(--white);
-        transition:
-          border-color var(--transition),
-          box-shadow var(--transition);
-        outline: none;
-        resize: none;
-      }
-      .form-group input:focus,
-      .form-group textarea:focus {
-        border-color: var(--green-500);
-        box-shadow: 0 0 0 3px rgba(42, 157, 109, 0.12);
-      }
-      .form-group textarea {
-        height: 120px;
+      .rating span {
+        color: var(--text-light);
       }
 
-      .form-submit {
-        width: 100%;
-        background: var(--green-600);
-        color: var(--white);
-        border: none;
-        border-radius: var(--radius-sm);
-        padding: 13px;
-        font-family: var(--font-body);
-        font-size: 0.95rem;
-        font-weight: 700;
-        cursor: pointer;
-        transition:
-          background var(--transition),
-          transform var(--transition);
+      /* ── BANNER / PROMO ── */
+      .promo-banner {
+        margin: 0 20px;
+        background: linear-gradient(120deg, var(--green-800), var(--green-600));
+        border-radius: 16px;
+        padding: 32px 32px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        flex-wrap: wrap;
+        position: relative;
+        overflow: hidden;
       }
-      .form-submit:hover {
-        background: var(--green-700);
-        transform: translateY(-1px);
+      .promo-banner::after {
+        content: "";
+        position: absolute;
+        right: -40px;
+        top: -40px;
+        width: 200px;
+        height: 200px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.05);
+      }
+      .promo-text h3 {
+        font-family: "Lora", serif;
+        font-size: clamp(18px, 3vw, 24px);
+        color: white;
+        margin-bottom: 8px;
+      }
+      .promo-text p {
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 14px;
+      }
+      .promo-code {
+        background: rgba(255, 255, 255, 0.12);
+        border: 1.5px dashed rgba(255, 255, 255, 0.4);
+        padding: 10px 20px;
+        border-radius: 8px;
+        color: white;
+        font-weight: 700;
+        font-size: 18px;
+        letter-spacing: 2px;
+        margin-top: 12px;
+        display: inline-block;
+      }
+
+      /* ── LAYANAN PENERBIT ── */
+      .layanan {
+        background: var(--green-50);
+      }
+      .layanan-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 20px;
+      }
+      .layanan-card {
+        background: white;
+        border-radius: var(--radius);
+        padding: 28px 24px;
+        box-shadow: var(--shadow-sm);
+        transition: all 0.25s;
+        border-top: 3px solid var(--green-400);
+      }
+      .layanan-card:hover {
+        transform: translateY(-3px);
+        box-shadow: var(--shadow);
+      }
+      .layanan-icon {
+        width: 48px;
+        height: 48px;
+        background: var(--green-100);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 16px;
+      }
+      .layanan-icon svg {
+        width: 24px;
+        height: 24px;
+        color: var(--green-600);
+      }
+      .layanan-card h4 {
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--green-900);
+        margin-bottom: 8px;
+      }
+      .layanan-card p {
+        font-size: 13px;
+        color: var(--text-light);
+        line-height: 1.6;
+      }
+      .layanan-link {
+        display: inline-block;
+        margin-top: 14px;
+        color: var(--green-600);
+        font-size: 13px;
+        font-weight: 600;
+        text-decoration: none;
+      }
+      .layanan-link:hover {
+        text-decoration: underline;
+      }
+
+      /* ── TESTIMONIAL ── */
+      .testi-section {
+        background: white;
+      }
+      .testi-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 20px;
+      }
+      .testi-card {
+        background: var(--green-50);
+        border-radius: var(--radius);
+        padding: 24px;
+        border-left: 4px solid var(--green-400);
+      }
+      .testi-text {
+        font-family: "Lora", serif;
+        font-size: 14px;
+        font-style: italic;
+        color: var(--text-mid);
+        line-height: 1.7;
+        margin-bottom: 16px;
+      }
+      .testi-user {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .avatar {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background: var(--green-200);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        color: var(--green-800);
+        font-size: 14px;
+        flex-shrink: 0;
+      }
+      .testi-name {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--green-900);
+      }
+      .testi-role {
+        font-size: 12px;
+        color: var(--text-light);
+      }
+
+      /* ── BLOG / ARTIKEL ── */
+      .blog-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 24px;
+      }
+      .blog-card {
+        background: white;
+        border-radius: var(--radius);
+        overflow: hidden;
+        box-shadow: var(--shadow-sm);
+        transition: all 0.25s;
+        text-decoration: none;
+        color: inherit;
+        display: block;
+      }
+      .blog-card:hover {
+        transform: translateY(-3px);
+        box-shadow: var(--shadow);
+      }
+      .blog-img {
+        height: 160px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 40px;
+      }
+      .blog-body {
+        padding: 20px;
+      }
+      .blog-cat {
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+        color: var(--green-600);
+        margin-bottom: 8px;
+      }
+      .blog-card h4 {
+        font-family: "Lora", serif;
+        font-size: 16px;
+        color: var(--text-dark);
+        line-height: 1.4;
+        margin-bottom: 8px;
+      }
+      .blog-card p {
+        font-size: 13px;
+        color: var(--text-light);
+        line-height: 1.6;
+      }
+      .blog-meta {
+        margin-top: 12px;
+        font-size: 12px;
+        color: var(--text-light);
+      }
+
+      /* ── CTA KIRIM NASKAH ── */
+      .cta-naskah {
+        background: var(--green-900);
+        padding: 72px 20px;
+        text-align: center;
+      }
+      .cta-naskah h2 {
+        font-family: "Lora", serif;
+        font-size: clamp(22px, 4vw, 36px);
+        color: white;
+        margin-bottom: 14px;
+      }
+      .cta-naskah p {
+        color: rgba(255, 255, 255, 0.65);
+        font-size: 15px;
+        max-width: 520px;
+        margin: 0 auto 32px;
+        line-height: 1.7;
+      }
+      .cta-btns {
+        display: flex;
+        gap: 12px;
+        justify-content: center;
+        flex-wrap: wrap;
       }
 
       /* ── FOOTER ── */
       footer {
         background: var(--green-900);
         color: rgba(255, 255, 255, 0.7);
-        padding: 56px 0 28px;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
       }
-      .footer-grid {
+      .footer-inner {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 56px 20px 32px;
         display: grid;
-        grid-template-columns: 2fr 1fr 1fr 1fr;
+        grid-template-columns: 1.8fr 1fr 1fr 1fr;
         gap: 40px;
-        margin-bottom: 48px;
       }
       .footer-brand .logo {
-        color: var(--white);
-        margin-bottom: 14px;
-        display: flex;
+        margin-bottom: 16px;
+      }
+      .footer-brand .logo-text {
+        color: white;
       }
       .footer-brand p {
-        font-size: 0.85rem;
+        font-size: 13px;
         line-height: 1.7;
-        color: rgba(255, 255, 255, 0.55);
-        max-width: 260px;
       }
-      .footer-col h4 {
-        font-size: 0.82rem;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.08em;
-        color: var(--green-300);
+      .footer-col h5 {
+        color: white;
+        font-size: 13px;
+        font-weight: 600;
         margin-bottom: 16px;
+        text-transform: uppercase;
+        letter-spacing: 0.6px;
       }
       .footer-col ul {
         list-style: none;
       }
-      .footer-col ul li {
-        margin-bottom: 9px;
+      .footer-col li {
+        margin-bottom: 8px;
       }
-      .footer-col ul li a {
-        font-size: 0.85rem;
-        color: rgba(255, 255, 255, 0.55);
+      .footer-col a {
+        color: rgba(255, 255, 255, 0.6);
         text-decoration: none;
-        transition: color var(--transition);
+        font-size: 13px;
+        transition: color 0.2s;
       }
-      .footer-col ul li a:hover {
-        color: var(--white);
+      .footer-col a:hover {
+        color: var(--green-300, #74cc8e);
       }
-
       .footer-bottom {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 20px 20px;
         border-top: 1px solid rgba(255, 255, 255, 0.08);
-        padding-top: 24px;
         display: flex;
         align-items: center;
         justify-content: space-between;
-        flex-wrap: wrap;
         gap: 12px;
-      }
-      .footer-bottom p {
-        font-size: 0.8rem;
-        color: rgba(255, 255, 255, 0.35);
+        flex-wrap: wrap;
+        font-size: 12px;
       }
       .social-links {
         display: flex;
-        gap: 10px;
+        gap: 8px;
       }
-      .social-link {
-        width: 36px;
-        height: 36px;
-        border-radius: 10px;
-        background: rgba(255, 255, 255, 0.07);
-        border: 1px solid rgba(255, 255, 255, 0.1);
+      .social-btn {
+        width: 32px;
+        height: 32px;
+        background: rgba(255, 255, 255, 0.08);
+        border-radius: 8px;
         display: flex;
         align-items: center;
         justify-content: center;
+        color: rgba(255, 255, 255, 0.6);
+        transition: all 0.2s;
         text-decoration: none;
-        font-size: 0.85rem;
-        transition:
-          background var(--transition),
-          transform var(--transition);
+        font-size: 13px;
       }
-      .social-link:hover {
-        background: rgba(255, 255, 255, 0.15);
-        transform: translateY(-2px);
+      .social-btn:hover {
+        background: var(--green-600);
+        color: white;
       }
 
-      /* ── TOAST ── */
-      .toast {
+      /* ── FLOATING CART ── */
+      .floating-cart {
         position: fixed;
         bottom: 24px;
-        left: 50%;
-        transform: translateX(-50%) translateY(80px);
-        background: var(--green-800);
-        color: var(--white);
-        padding: 12px 22px;
-        border-radius: 50px;
-        font-size: 0.88rem;
-        font-weight: 500;
-        z-index: 2000;
-        box-shadow: var(--shadow-lg);
-        transition:
-          transform var(--transition),
-          opacity var(--transition);
-        opacity: 0;
-        pointer-events: none;
-        white-space: nowrap;
+        right: 20px;
+        background: var(--green-600);
+        color: white;
+        border: none;
+        cursor: pointer;
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        box-shadow: 0 6px 20px rgba(35, 122, 56, 0.4);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s;
+        z-index: 998;
       }
-      .toast.show {
-        transform: translateX(-50%) translateY(0);
-        opacity: 1;
+      .floating-cart:hover {
+        background: var(--green-700);
+        transform: scale(1.08);
       }
-
-      /* ── SCROLL REVEAL ── */
-      .reveal {
-        opacity: 0;
-        transform: translateY(28px);
-        transition:
-          opacity 0.6s ease,
-          transform 0.6s ease;
+      .floating-cart svg {
+        width: 22px;
+        height: 22px;
       }
-      .reveal.visible {
-        opacity: 1;
-        transform: none;
+      .floating-badge {
+        position: absolute;
+        top: -2px;
+        right: -2px;
+        background: #e74c3c;
+        color: white;
+        font-size: 10px;
+        font-weight: 700;
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 2px solid white;
       }
 
       /* ── RESPONSIVE ── */
-      @media (max-width: 900px) {
-        .hero-grid {
-          grid-template-columns: 1fr;
-          gap: 40px;
-        }
-        .hero-visual {
-          display: none;
-        }
-        .about-grid {
-          grid-template-columns: 1fr;
-        }
-        .about-visual {
-          display: none;
-        }
-        .contact-grid {
-          grid-template-columns: 1fr;
-        }
-        .footer-grid {
-          grid-template-columns: 1fr 1fr;
-        }
-      }
-      @media (max-width: 680px) {
+      @media (max-width: 768px) {
         .nav-links {
           display: none;
         }
         .hamburger {
           display: flex;
         }
-        section {
-          padding: 60px 0;
+        .hero-inner {
+          grid-template-columns: 1fr;
+        }
+        .hero-visual {
+          display: none;
         }
         .hero {
-          padding: 70px 0 60px;
+          padding: 44px 20px 56px;
         }
         .hero-stats {
           gap: 20px;
         }
-        .footer-grid {
+        .footer-inner {
+          grid-template-columns: 1fr 1fr;
+          gap: 32px;
+        }
+        .footer-brand {
+          grid-column: 1 / -1;
+        }
+        .promo-banner {
+          flex-direction: column;
+          text-align: center;
+        }
+      }
+      @media (max-width: 480px) {
+        .footer-inner {
           grid-template-columns: 1fr;
         }
-        .books-grid {
-          grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        .book-grid {
+          grid-template-columns: repeat(2, 1fr);
         }
-        .catalog-header {
-          flex-direction: column;
-          align-items: flex-start;
+        section {
+          padding: 40px 16px;
         }
       }
     </style>
   </head>
   <body>
-    <!-- ══════════ NAVBAR ══════════ -->
-    <nav class="navbar" id="navbar">
-      <div class="container">
-        <div class="nav-inner">
-          <a class="logo" href="#home">
-            <div class="logo-leaf">📖</div>
-            Penerbit&nbsp;<span style="color: var(--green-500)">Nusantara</span>
-          </a>
-          <ul class="nav-links">
-            <li><a href="#home">Beranda</a></li>
-            <li><a href="#services">Layanan</a></li>
-            <li><a href="#catalog">Katalog</a></li>
-            <li><a href="#about">Tentang</a></li>
-            <li><a href="#contact">Kontak</a></li>
-          </ul>
-          <div class="nav-right">
-            <button class="cart-btn" id="cartBtn" aria-label="Keranjang">
-              🛒 Keranjang
-              <span class="cart-count" id="cartCount" style="display: none"
-                >0</span
-              >
-            </button>
-            <button class="hamburger" id="hamburger" aria-label="Menu">
-              <span></span><span></span><span></span>
-            </button>
+    <!-- TOPBAR -->
+    <div class="topbar">
+      🎉 Gratis ongkos kirim untuk pembelian di atas Rp150.000 — Gunakan kode:
+      <strong>GRATIS</strong>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav>
+      <div class="nav-inner">
+        <a href="#" class="logo">
+          <div class="logo-icon">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6H6zm7 1.5L18.5 8H13V3.5zM8 13h8v1.5H8V13zm0 3h6v1.5H8V16zm0-6h3v1.5H8V10z"
+              />
+            </svg>
           </div>
-        </div>
-        <div class="mobile-menu" id="mobileMenu">
-          <a href="#home">Beranda</a>
-          <a href="#services">Layanan</a>
-          <a href="#catalog">Katalog</a>
-          <a href="#about">Tentang</a>
-          <a href="#contact">Kontak</a>
+          <span class="logo-text">Nusa<span>Kata</span></span>
+        </a>
+
+        <ul class="nav-links">
+          <li><a href="#">Beranda</a></li>
+          <li><a href="#">Toko Buku</a></li>
+          <li><a href="#">Kirim Naskah</a></li>
+          <li><a href="#">Layanan</a></li>
+          <li><a href="#">Blog</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <button class="btn-icon" title="Cari">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.35-4.35" />
+            </svg>
+          </button>
+          <button class="btn-icon" title="Favorit">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path
+                d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"
+              />
+            </svg>
+          </button>
+          <button class="btn-icon" title="Keranjang">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <path d="M16 10a4 4 0 0 1-8 0" />
+            </svg>
+            <span class="badge">3</span>
+          </button>
+          <a href="#" class="btn-primary">Masuk</a>
+          <button class="hamburger" onclick="toggleMenu()">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
         </div>
       </div>
     </nav>
 
-    <!-- ══════════ HERO ══════════ -->
-    <section id="home" class="hero">
-      <div class="container">
-        <div class="hero-grid">
-          <div class="hero-content">
-            <div class="hero-badge">✦ Mitra Penerbitan Terpercaya</div>
-            <h1>Terbitkan Buku Anda <em>Bersama Kami</em></h1>
-            <p>
-              Kami hadir untuk membantu para penulis Indonesia mewujudkan karya
-              terbaik mereka — dari naskah hingga buku yang siap dinikmati
-              pembaca di seluruh dunia.
-            </p>
-            <div class="hero-ctas">
-              <a href="#contact" class="btn-primary">Mulai Sekarang</a>
-              <a href="#catalog" class="btn-outline">Lihat Katalog</a>
+    <!-- MOBILE MENU -->
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#">🏠 Beranda</a>
+      <a href="#">📚 Toko Buku</a>
+      <a href="#">✍️ Kirim Naskah</a>
+      <a href="#">🛠 Layanan</a>
+      <a href="#">📝 Blog</a>
+    </div>
+
+    <!-- HERO -->
+    <section class="hero" style="padding: 64px 20px 80px">
+      <div class="hero-inner">
+        <div class="hero-content">
+          <div class="hero-tag">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"
+              />
+            </svg>
+            Penerbit & Toko Buku Terpercaya
+          </div>
+          <h1>Temukan Buku <em>Terbaik</em> untuk Jiwa yang Haus Ilmu</h1>
+          <p>
+            Ribuan judul dari berbagai genre tersedia. Dari fiksi, sains, hingga
+            pengembangan diri — semua ada di sini.
+          </p>
+          <div class="hero-cta">
+            <a href="#" class="btn-white">Jelajahi Buku</a>
+            <a href="#" class="btn-outline-white">Terbitkan Karya →</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-item">
+              <div class="stat-num">2.400+</div>
+              <div class="stat-label">Judul Buku</div>
             </div>
-            <div class="hero-stats">
-              <div class="stat">
-                <div class="stat-num">500+</div>
-                <div class="stat-label">Buku Diterbitkan</div>
-              </div>
-              <div class="stat">
-                <div class="stat-num">1.2K</div>
-                <div class="stat-label">Penulis Puas</div>
-              </div>
-              <div class="stat">
-                <div class="stat-num">12Th</div>
-                <div class="stat-label">Pengalaman</div>
-              </div>
+            <div class="stat-item">
+              <div class="stat-num">850+</div>
+              <div class="stat-label">Penulis</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num">48K+</div>
+              <div class="stat-label">Pembaca Setia</div>
             </div>
           </div>
-          <div class="hero-visual">
-            <div class="books-stack">
-              <div class="book-3d">Karya&nbsp;Agung Nusantara</div>
-              <div class="book-3d">Meraih&nbsp;Mimpi</div>
-              <div class="book-3d">Horizon Baru</div>
+        </div>
+        <div class="hero-visual">
+          <div class="books-stack">
+            <div class="book-card-hero">
+              <div class="book-spine"></div>
+              <div class="book-title-mock">Senja di Ujung Kata</div>
+              <div class="book-cover-pattern"></div>
+            </div>
+            <div class="book-card-hero">
+              <div class="book-spine"></div>
+              <div class="book-title-mock">Rahasia Alam Semesta</div>
+              <div class="book-cover-pattern"></div>
+            </div>
+            <div class="book-card-hero">
+              <div class="book-spine"></div>
+              <div class="book-title-mock">Menuju Puncak</div>
+              <div class="book-cover-pattern"></div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ══════════ SERVICES ══════════ -->
-    <section id="services">
-      <div class="container">
-        <div class="services-header reveal">
-          <div class="section-label">Layanan Kami</div>
-          <h2 class="section-title">
-            Semua yang Anda Butuhkan<br />dalam Satu Atap
-          </h2>
-          <p class="section-sub">
-            Dari naskah mentah hingga buku jadi, kami menyediakan layanan
-            penerbitan lengkap dengan tim profesional berpengalaman.
+    <!-- SEARCH -->
+    <div class="search-section">
+      <div class="search-inner">
+        <select>
+          <option>Semua Kategori</option>
+          <option>Fiksi & Novel</option>
+          <option>Sains & Teknologi</option>
+          <option>Pendidikan</option>
+          <option>Bisnis</option>
+          <option>Biografi</option>
+          <option>Cerita Anak</option>
+        </select>
+        <input
+          type="text"
+          placeholder="Cari judul buku, penulis, atau ISBN..."
+        />
+        <button class="search-btn">Cari</button>
+      </div>
+    </div>
+
+    <!-- CATEGORY PILLS -->
+    <div class="categories">
+      <div class="categories-inner">
+        <a href="#" class="cat-pill active">Semua</a>
+        <a href="#" class="cat-pill">🔥 Best Seller</a>
+        <a href="#" class="cat-pill">✨ Terbaru</a>
+        <a href="#" class="cat-pill">📖 Fiksi & Novel</a>
+        <a href="#" class="cat-pill">🔬 Sains</a>
+        <a href="#" class="cat-pill">💼 Bisnis</a>
+        <a href="#" class="cat-pill">🧒 Anak-Anak</a>
+        <a href="#" class="cat-pill">📜 Sejarah</a>
+        <a href="#" class="cat-pill">🧘 Self-Help</a>
+        <a href="#" class="cat-pill">🕌 Religi</a>
+      </div>
+    </div>
+
+    <!-- BEST SELLER -->
+    <section style="background: white">
+      <div class="section-inner">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Buku <span>Best Seller</span></h2>
+            <p class="section-sub">Paling banyak dibeli bulan ini</p>
+          </div>
+          <a href="#" class="view-all">Lihat semua →</a>
+        </div>
+        <div class="book-grid">
+          <!-- Book 1 -->
+          <a href="#" class="book-card">
+            <div class="book-cover">
+              <div
+                class="book-cover-bg"
+                style="background: linear-gradient(160deg, #1a5c2a, #4db86a)"
+              >
+                <span class="cover-genre">Novel</span>
+                <div>
+                  <div class="cover-title">Di Bawah Langit Nusantara</div>
+                  <div class="cover-author">Ratna Wijaya</div>
+                </div>
+              </div>
+              <span class="badge-new">BARU</span>
+            </div>
+            <div class="book-info">
+              <div class="rating">★★★★★ <span>(128)</span></div>
+              <div class="book-name">Di Bawah Langit Nusantara</div>
+              <div class="book-author">Ratna Wijaya</div>
+              <div class="book-price-row">
+                <div class="book-price">Rp 85.000</div>
+                <button class="btn-cart">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                  >
+                    <path
+                      d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"
+                    />
+                    <line x1="3" y1="6" x2="21" y2="6" />
+                    <path d="M16 10a4 4 0 0 1-8 0" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </a>
+
+          <!-- Book 2 -->
+          <a href="#" class="book-card">
+            <div class="book-cover">
+              <div
+                class="book-cover-bg"
+                style="background: linear-gradient(160deg, #2c3e50, #3498db)"
+              >
+                <span class="cover-genre">Sains</span>
+                <div>
+                  <div class="cover-title">Alam Semesta dalam Genggaman</div>
+                  <div class="cover-author">Dr. Hendra Putra</div>
+                </div>
+              </div>
+              <span class="badge-sale">-20%</span>
+            </div>
+            <div class="book-info">
+              <div class="rating">★★★★☆ <span>(89)</span></div>
+              <div class="book-name">Alam Semesta dalam Genggaman</div>
+              <div class="book-author">Dr. Hendra Putra</div>
+              <div class="book-price-row">
+                <div>
+                  <span class="price-old">Rp 95.000</span>
+                  <span class="book-price">Rp 76.000</span>
+                </div>
+                <button class="btn-cart">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                  >
+                    <path
+                      d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"
+                    />
+                    <line x1="3" y1="6" x2="21" y2="6" />
+                    <path d="M16 10a4 4 0 0 1-8 0" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </a>
+
+          <!-- Book 3 -->
+          <a href="#" class="book-card">
+            <div class="book-cover">
+              <div
+                class="book-cover-bg"
+                style="background: linear-gradient(160deg, #8e44ad, #c0392b)"
+              >
+                <span class="cover-genre">Bisnis</span>
+                <div>
+                  <div class="cover-title">Strategi Bisnis Era Digital</div>
+                  <div class="cover-author">Budi Santoso</div>
+                </div>
+              </div>
+            </div>
+            <div class="book-info">
+              <div class="rating">★★★★★ <span>(204)</span></div>
+              <div class="book-name">Strategi Bisnis Era Digital</div>
+              <div class="book-author">Budi Santoso</div>
+              <div class="book-price-row">
+                <div class="book-price">Rp 110.000</div>
+                <button class="btn-cart">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                  >
+                    <path
+                      d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"
+                    />
+                    <line x1="3" y1="6" x2="21" y2="6" />
+                    <path d="M16 10a4 4 0 0 1-8 0" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </a>
+
+          <!-- Book 4 -->
+          <a href="#" class="book-card">
+            <div class="book-cover">
+              <div
+                class="book-cover-bg"
+                style="background: linear-gradient(160deg, #e67e22, #f39c12)"
+              >
+                <span class="cover-genre">Anak</span>
+                <div>
+                  <div class="cover-title">Petualangan Si Kecil Bintang</div>
+                  <div class="cover-author">Larasati Dewi</div>
+                </div>
+              </div>
+              <span class="badge-new">BARU</span>
+            </div>
+            <div class="book-info">
+              <div class="rating">★★★★★ <span>(57)</span></div>
+              <div class="book-name">Petualangan Si Kecil Bintang</div>
+              <div class="book-author">Larasati Dewi</div>
+              <div class="book-price-row">
+                <div class="book-price">Rp 65.000</div>
+                <button class="btn-cart">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                  >
+                    <path
+                      d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"
+                    />
+                    <line x1="3" y1="6" x2="21" y2="6" />
+                    <path d="M16 10a4 4 0 0 1-8 0" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </a>
+
+          <!-- Book 5 -->
+          <a href="#" class="book-card">
+            <div class="book-cover">
+              <div
+                class="book-cover-bg"
+                style="background: linear-gradient(160deg, #1abc9c, #16a085)"
+              >
+                <span class="cover-genre">Self-Help</span>
+                <div>
+                  <div class="cover-title">Bangkit dari Keheningan</div>
+                  <div class="cover-author">Sari Pramesti</div>
+                </div>
+              </div>
+              <span class="badge-sale">-15%</span>
+            </div>
+            <div class="book-info">
+              <div class="rating">★★★★☆ <span>(176)</span></div>
+              <div class="book-name">Bangkit dari Keheningan</div>
+              <div class="book-author">Sari Pramesti</div>
+              <div class="book-price-row">
+                <div>
+                  <span class="price-old">Rp 90.000</span>
+                  <span class="book-price">Rp 76.500</span>
+                </div>
+                <button class="btn-cart">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                  >
+                    <path
+                      d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"
+                    />
+                    <line x1="3" y1="6" x2="21" y2="6" />
+                    <path d="M16 10a4 4 0 0 1-8 0" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </a>
+
+          <!-- Book 6 -->
+          <a href="#" class="book-card">
+            <div class="book-cover">
+              <div
+                class="book-cover-bg"
+                style="background: linear-gradient(160deg, #6c3483, #9b59b6)"
+              >
+                <span class="cover-genre">Sejarah</span>
+                <div>
+                  <div class="cover-title">Jejak Peradaban Nusantara</div>
+                  <div class="cover-author">Prof. Ahmad Fauzi</div>
+                </div>
+              </div>
+            </div>
+            <div class="book-info">
+              <div class="rating">★★★★★ <span>(92)</span></div>
+              <div class="book-name">Jejak Peradaban Nusantara</div>
+              <div class="book-author">Prof. Ahmad Fauzi</div>
+              <div class="book-price-row">
+                <div class="book-price">Rp 130.000</div>
+                <button class="btn-cart">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                  >
+                    <path
+                      d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"
+                    />
+                    <line x1="3" y1="6" x2="21" y2="6" />
+                    <path d="M16 10a4 4 0 0 1-8 0" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROMO BANNER -->
+    <div style="padding: 0 20px; max-width: 1140px; margin: 0 auto">
+      <div class="promo-banner">
+        <div class="promo-text">
+          <h3>📚 Flash Sale Akhir Bulan!</h3>
+          <p>Diskon hingga 40% untuk ratusan judul pilihan. Terbatas!</p>
+          <div class="promo-code">BUKU40</div>
+        </div>
+        <a href="#" class="btn-white" style="flex-shrink: 0"
+          >Belanja Sekarang →</a
+        >
+      </div>
+    </div>
+
+    <!-- BUKU TERBARU -->
+    <section>
+      <div class="section-inner">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Buku <span>Terbaru</span></h2>
+            <p class="section-sub">Baru terbit minggu ini</p>
+          </div>
+          <a href="#" class="view-all">Lihat semua →</a>
+        </div>
+        <div class="book-grid">
+          <a href="#" class="book-card">
+            <div class="book-cover">
+              <div
+                class="book-cover-bg"
+                style="background: linear-gradient(160deg, #d35400, #e74c3c)"
+              >
+                <span class="cover-genre">Religi</span>
+                <div>
+                  <div class="cover-title">Cahaya Malam Ramadan</div>
+                  <div class="cover-author">Ustaz Ibrahim</div>
+                </div>
+              </div>
+              <span class="badge-new">BARU</span>
+            </div>
+            <div class="book-info">
+              <div class="rating">★★★★★ <span>(12)</span></div>
+              <div class="book-name">Cahaya Malam Ramadan</div>
+              <div class="book-author">Ustaz Ibrahim</div>
+              <div class="book-price-row">
+                <div class="book-price">Rp 75.000</div>
+                <button class="btn-cart">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                  >
+                    <path
+                      d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"
+                    />
+                    <line x1="3" y1="6" x2="21" y2="6" />
+                    <path d="M16 10a4 4 0 0 1-8 0" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </a>
+          <a href="#" class="book-card">
+            <div class="book-cover">
+              <div
+                class="book-cover-bg"
+                style="background: linear-gradient(160deg, #0d6e6e, #1abc9c)"
+              >
+                <span class="cover-genre">Pendidikan</span>
+                <div>
+                  <div class="cover-title">Kurikulum Merdeka Belajar</div>
+                  <div class="cover-author">Tim Edukasi NusaKata</div>
+                </div>
+              </div>
+              <span class="badge-new">BARU</span>
+            </div>
+            <div class="book-info">
+              <div class="rating">★★★★☆ <span>(8)</span></div>
+              <div class="book-name">Kurikulum Merdeka Belajar</div>
+              <div class="book-author">Tim Edukasi NusaKata</div>
+              <div class="book-price-row">
+                <div class="book-price">Rp 98.000</div>
+                <button class="btn-cart">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                  >
+                    <path
+                      d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"
+                    />
+                    <line x1="3" y1="6" x2="21" y2="6" />
+                    <path d="M16 10a4 4 0 0 1-8 0" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </a>
+          <a href="#" class="book-card">
+            <div class="book-cover">
+              <div
+                class="book-cover-bg"
+                style="background: linear-gradient(160deg, #2c3e50, #7f8c8d)"
+              >
+                <span class="cover-genre">Biografi</span>
+                <div>
+                  <div class="cover-title">Langkah Seribu Mile</div>
+                  <div class="cover-author">Mega Pratiwi</div>
+                </div>
+              </div>
+              <span class="badge-new">BARU</span>
+            </div>
+            <div class="book-info">
+              <div class="rating">★★★★★ <span>(5)</span></div>
+              <div class="book-name">Langkah Seribu Mile</div>
+              <div class="book-author">Mega Pratiwi</div>
+              <div class="book-price-row">
+                <div class="book-price">Rp 88.000</div>
+                <button class="btn-cart">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                  >
+                    <path
+                      d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"
+                    />
+                    <line x1="3" y1="6" x2="21" y2="6" />
+                    <path d="M16 10a4 4 0 0 1-8 0" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </a>
+          <a href="#" class="book-card">
+            <div class="book-cover">
+              <div
+                class="book-cover-bg"
+                style="background: linear-gradient(160deg, #27ae60, #2ecc71)"
+              >
+                <span class="cover-genre">Lingkungan</span>
+                <div>
+                  <div class="cover-title">Bumi yang Kita Jaga</div>
+                  <div class="cover-author">Dr. Nadia Green</div>
+                </div>
+              </div>
+              <span class="badge-new">BARU</span>
+            </div>
+            <div class="book-info">
+              <div class="rating">★★★★☆ <span>(3)</span></div>
+              <div class="book-name">Bumi yang Kita Jaga</div>
+              <div class="book-author">Dr. Nadia Green</div>
+              <div class="book-price-row">
+                <div class="book-price">Rp 79.000</div>
+                <button class="btn-cart">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                  >
+                    <path
+                      d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"
+                    />
+                    <line x1="3" y1="6" x2="21" y2="6" />
+                    <path d="M16 10a4 4 0 0 1-8 0" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- LAYANAN PENERBIT -->
+    <section class="layanan">
+      <div class="section-inner">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Layanan <span>Penerbitan</span></h2>
+            <p class="section-sub">Kami bantu wujudkan karya terbaik Anda</p>
+          </div>
+        </div>
+        <div class="layanan-grid">
+          <div class="layanan-card">
+            <div class="layanan-icon">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path
+                  d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"
+                />
+                <path
+                  d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"
+                />
+              </svg>
+            </div>
+            <h4>Penerbitan Mandiri</h4>
+            <p>
+              Terbitkan buku Anda dengan ISBN resmi, desain profesional, dan
+              distribusi ke toko buku nasional.
+            </p>
+            <a href="#" class="layanan-link">Pelajari lebih →</a>
+          </div>
+          <div class="layanan-card">
+            <div class="layanan-icon">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <circle cx="12" cy="12" r="10" />
+                <path d="M12 8v4l3 3" />
+              </svg>
+            </div>
+            <h4>Editing & Proofreading</h4>
+            <p>
+              Tim editor profesional kami siap menyempurnakan naskah Anda agar
+              siap cetak dan berkualitas tinggi.
+            </p>
+            <a href="#" class="layanan-link">Pelajari lebih →</a>
+          </div>
+          <div class="layanan-card">
+            <div class="layanan-icon">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <path d="M3 9h18M9 21V9" />
+              </svg>
+            </div>
+            <h4>Desain Cover</h4>
+            <p>
+              Desainer grafis kami menciptakan sampul buku yang menarik,
+              relevan, dan memukau di pasaran.
+            </p>
+            <a href="#" class="layanan-link">Pelajari lebih →</a>
+          </div>
+          <div class="layanan-card">
+            <div class="layanan-icon">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path
+                  d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-8 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"
+                />
+              </svg>
+            </div>
+            <h4>Distribusi Nasional</h4>
+            <p>
+              Jaringan distribusi kami menjangkau toko buku online dan offline
+              di seluruh Indonesia.
+            </p>
+            <a href="#" class="layanan-link">Pelajari lebih →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONI -->
+    <section class="testi-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Kata <span>Mereka</span></h2>
+            <p class="section-sub">Penulis dan pembaca setia NusaKata</p>
+          </div>
+        </div>
+        <div class="testi-grid">
+          <div class="testi-card">
+            <p class="testi-text">
+              "Proses penerbitan buku pertama saya sangat lancar dan
+              profesional. Tim NusaKata sangat responsif dan membantu dari awal
+              hingga akhir."
+            </p>
+            <div class="testi-user">
+              <div class="avatar">R</div>
+              <div>
+                <div class="testi-name">Rina Kusuma</div>
+                <div class="testi-role">Penulis Novel</div>
+              </div>
+            </div>
+          </div>
+          <div class="testi-card">
+            <p class="testi-text">
+              "Koleksi bukunya lengkap banget! Saya suka filter kategorinya yang
+              mudah. Pengiriman juga cepat, paket sampai dalam kondisi
+              sempurna."
+            </p>
+            <div class="testi-user">
+              <div class="avatar">D</div>
+              <div>
+                <div class="testi-name">Dimas Arya</div>
+                <div class="testi-role">Pembaca Setia</div>
+              </div>
+            </div>
+          </div>
+          <div class="testi-card">
+            <p class="testi-text">
+              "Sebagai dosen, saya terbantu sekali dengan layanan penerbitan
+              buku ajar. Hasilnya berkualitas tinggi dan ISBN proses cepat."
+            </p>
+            <div class="testi-user">
+              <div class="avatar">F</div>
+              <div>
+                <div class="testi-name">Dr. Fitri Handayani</div>
+                <div class="testi-role">Dosen & Penulis</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ARTIKEL / BLOG -->
+    <section style="background: var(--green-50)">
+      <div class="section-inner">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Artikel <span>Terbaru</span></h2>
+            <p class="section-sub">
+              Tips menulis, dunia penerbitan, dan rekomendasi buku
+            </p>
+          </div>
+          <a href="#" class="view-all">Lihat semua →</a>
+        </div>
+        <div class="blog-grid">
+          <a href="#" class="blog-card">
+            <div class="blog-img" style="background: var(--green-100)">✍️</div>
+            <div class="blog-body">
+              <div class="blog-cat">Tips Menulis</div>
+              <h4>10 Cara Membuat Naskah yang Dilirik Penerbit</h4>
+              <p>
+                Pelajari kiat menulis naskah yang menarik perhatian editor
+                profesional sejak halaman pertama.
+              </p>
+              <div class="blog-meta">15 Maret 2025 · 5 menit baca</div>
+            </div>
+          </a>
+          <a href="#" class="blog-card">
+            <div class="blog-img" style="background: #e8f4f8">📖</div>
+            <div class="blog-body">
+              <div class="blog-cat">Rekomendasi Buku</div>
+              <h4>5 Buku Self-Help Indonesia Terbaik 2025</h4>
+              <p>
+                Rekomendasi buku pengembangan diri karya penulis lokal yang
+                wajib Anda baca tahun ini.
+              </p>
+              <div class="blog-meta">10 Maret 2025 · 4 menit baca</div>
+            </div>
+          </a>
+          <a href="#" class="blog-card">
+            <div class="blog-img" style="background: #fef9e7">🏆</div>
+            <div class="blog-body">
+              <div class="blog-cat">Dunia Penerbitan</div>
+              <h4>Memahami Sistem Royalti Buku di Indonesia</h4>
+              <p>
+                Panduan lengkap tentang bagaimana sistem royalti bekerja dan apa
+                yang perlu Anda ketahui.
+              </p>
+              <div class="blog-meta">5 Maret 2025 · 7 menit baca</div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA KIRIM NASKAH -->
+    <section class="cta-naskah">
+      <h2>Punya Naskah? Terbitkan Bersama Kami</h2>
+      <p>
+        Bergabunglah dengan ratusan penulis yang telah mempercayakan karya
+        mereka kepada NusaKata. Proses mudah, transparan, dan profesional.
+      </p>
+      <div class="cta-btns">
+        <a href="#" class="btn-white">Kirim Naskah Sekarang</a>
+        <a href="#" class="btn-outline-white">Pelajari Syarat & Ketentuan</a>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <a href="#" class="logo">
+            <div class="logo-icon">
+              <svg viewBox="0 0 24 24" fill="white">
+                <path
+                  d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6H6zm7 1.5L18.5 8H13V3.5zM8 13h8v1.5H8V13zm0 3h6v1.5H8V16zm0-6h3v1.5H8V10z"
+                />
+              </svg>
+            </div>
+            <span class="logo-text" style="color: white"
+              >Nusa<span style="color: var(--green-300, #74cc8e)"
+                >Kata</span
+              ></span
+            >
+          </a>
+          <p>
+            Penerbit dan toko buku online terpercaya. Mendukung karya penulis
+            Indonesia untuk menjangkau pembaca lebih luas.
           </p>
         </div>
-        <div class="services-grid">
-          <div class="service-card reveal">
-            <div class="service-icon">✍️</div>
-            <h3>Editing & Proofreading</h3>
-            <p>
-              Penyuntingan profesional oleh editor berpengalaman untuk
-              memastikan naskah Anda sempurna dalam tata bahasa, gaya, dan alur.
-            </p>
-          </div>
-          <div class="service-card reveal">
-            <div class="service-icon">🎨</div>
-            <h3>Layout & Desain</h3>
-            <p>
-              Desain tata letak interior buku dan sampul yang menarik,
-              profesional, dan sesuai standar penerbitan nasional maupun
-              internasional.
-            </p>
-          </div>
-          <div class="service-card reveal">
-            <div class="service-icon">🔖</div>
-            <h3>Pendaftaran ISBN</h3>
-            <p>
-              Pengurusan ISBN resmi dari Perpustakaan Nasional RI agar buku Anda
-              tercatat secara legal dan dapat beredar di toko buku.
-            </p>
-          </div>
-          <div class="service-card reveal">
-            <div class="service-icon">🖨️</div>
-            <h3>Cetak Buku</h3>
-            <p>
-              Layanan cetak berkualitas tinggi dengan pilihan jenis kertas,
-              finishing, dan jumlah eksemplar yang fleksibel sesuai kebutuhan
-              Anda.
-            </p>
-          </div>
+        <div class="footer-col">
+          <h5>Toko Buku</h5>
+          <ul>
+            <li><a href="#">Best Seller</a></li>
+            <li><a href="#">Buku Terbaru</a></li>
+            <li><a href="#">Fiksi & Novel</a></li>
+            <li><a href="#">Non-Fiksi</a></li>
+            <li><a href="#">Buku Anak</a></li>
+            <li><a href="#">Flash Sale</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Penerbitan</h5>
+          <ul>
+            <li><a href="#">Kirim Naskah</a></li>
+            <li><a href="#">Syarat Naskah</a></li>
+            <li><a href="#">Layanan Editing</a></li>
+            <li><a href="#">Desain Cover</a></li>
+            <li><a href="#">Sistem Royalti</a></li>
+            <li><a href="#">FAQ Penulis</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Informasi</h5>
+          <ul>
+            <li><a href="#">Tentang Kami</a></li>
+            <li><a href="#">Blog & Artikel</a></li>
+            <li><a href="#">Hubungi Kami</a></li>
+            <li><a href="#">Kebijakan Privasi</a></li>
+            <li><a href="#">Syarat & Ketentuan</a></li>
+          </ul>
         </div>
       </div>
-    </section>
-
-    <!-- ══════════ CATALOG ══════════ -->
-    <section id="catalog">
-      <div class="container">
-        <div class="catalog-header reveal">
-          <div>
-            <div class="section-label">Katalog Buku</div>
-            <h2 class="section-title">Koleksi Pilihan Kami</h2>
-          </div>
-          <div class="catalog-filter">
-            <button class="filter-btn active" data-filter="all">Semua</button>
-            <button class="filter-btn" data-filter="sastra">Sastra</button>
-            <button class="filter-btn" data-filter="nonfiksi">Non-Fiksi</button>
-            <button class="filter-btn" data-filter="edukasi">Edukasi</button>
-          </div>
-        </div>
-        <div class="books-grid" id="booksGrid"></div>
-      </div>
-    </section>
-
-    <!-- ══════════ ABOUT ══════════ -->
-    <section id="about">
-      <div class="container">
-        <div class="about-grid">
-          <div class="about-visual reveal">
-            <div class="about-img-wrap">
-              <span class="about-pattern">📚</span>
-              <div
-                style="
-                  text-align: center;
-                  color: white;
-                  z-index: 1;
-                  position: relative;
-                "
-              >
-                <div
-                  style="
-                    font-family: var(--font-display);
-                    font-size: 3rem;
-                    font-weight: 700;
-                    opacity: 0.9;
-                  "
-                >
-                  12
-                </div>
-                <div
-                  style="
-                    font-size: 0.9rem;
-                    opacity: 0.7;
-                    letter-spacing: 0.05em;
-                  "
-                >
-                  TAHUN BERKARYA
-                </div>
-              </div>
-            </div>
-            <div class="about-stats-card">
-              <div class="stat-num" style="color: var(--green-600)">98%</div>
-              <div class="stat-label">Penulis Puas</div>
-            </div>
-          </div>
-          <div class="about-content reveal">
-            <div class="section-label">Tentang Kami</div>
-            <h2 class="section-title">
-              Dedikasi untuk Dunia Literasi Indonesia
-            </h2>
-            <p class="section-sub" style="margin-bottom: 24px">
-              Penerbit Nusantara berdiri sejak 2013 dengan misi memperkuat
-              ekosistem literasi Indonesia. Kami percaya setiap cerita berhak
-              untuk didengar dan setiap karya berhak untuk dihargai.
-            </p>
-            <ul class="about-features">
-              <li>
-                <div class="check-icon">✓</div>
-                <span
-                  >Tim editor dan desainer berpengalaman lebih dari 10 tahun di
-                  industri penerbitan</span
-                >
-              </li>
-              <li>
-                <div class="check-icon">✓</div>
-                <span
-                  >Proses transparan dari naskah masuk hingga buku siap edar,
-                  dengan laporan berkala</span
-                >
-              </li>
-              <li>
-                <div class="check-icon">✓</div>
-                <span
-                  >Jaringan distribusi ke lebih dari 500 toko buku di seluruh
-                  Indonesia dan platform digital</span
-                >
-              </li>
-              <li>
-                <div class="check-icon">✓</div>
-                <span
-                  >Royalti kompetitif dan transparan dengan sistem pelaporan
-                  penjualan real-time</span
-                >
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ══════════ CONTACT ══════════ -->
-    <section id="contact">
-      <div class="container">
-        <div class="contact-grid">
-          <div class="contact-info reveal">
-            <div class="section-label">Hubungi Kami</div>
-            <h3>Siap Membantu Mewujudkan Karya Anda</h3>
-            <p>
-              Jangan ragu untuk menghubungi kami. Tim kami siap memberikan
-              konsultasi gratis seputar penerbitan buku Anda.
-            </p>
-            <div class="contact-detail">
-              <div class="contact-detail-icon">📍</div>
-              <span>Jl. Literasi No. 12, Menteng, Jakarta Pusat 10310</span>
-            </div>
-            <div class="contact-detail">
-              <div class="contact-detail-icon">📞</div>
-              <span>+62 21 1234 5678</span>
-            </div>
-            <div class="contact-detail">
-              <div class="contact-detail-icon">✉️</div>
-              <span>halo@penerbitnusantara.id</span>
-            </div>
-            <div class="contact-detail">
-              <div class="contact-detail-icon">🕐</div>
-              <span>Senin–Jumat, 08.00–17.00 WIB</span>
-            </div>
-          </div>
-          <div class="contact-form reveal">
-            <form id="contactForm">
-              <div class="form-group">
-                <label for="name">Nama Lengkap</label>
-                <input
-                  type="text"
-                  id="name"
-                  placeholder="Masukkan nama Anda"
-                  required
-                />
-              </div>
-              <div class="form-group">
-                <label for="email">Alamat Email</label>
-                <input
-                  type="email"
-                  id="email"
-                  placeholder="nama@email.com"
-                  required
-                />
-              </div>
-              <div class="form-group">
-                <label for="subject">Subjek</label>
-                <input
-                  type="text"
-                  id="subject"
-                  placeholder="Apa yang ingin Anda tanyakan?"
-                />
-              </div>
-              <div class="form-group">
-                <label for="message">Pesan</label>
-                <textarea
-                  id="message"
-                  placeholder="Ceritakan tentang naskah atau pertanyaan Anda..."
-                  required
-                ></textarea>
-              </div>
-              <button type="submit" class="form-submit">Kirim Pesan 📨</button>
-            </form>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ══════════ FOOTER ══════════ -->
-    <footer>
-      <div class="container">
-        <div class="footer-grid">
-          <div class="footer-brand">
-            <a
-              class="logo"
-              href="#home"
-              style="color: white; margin-bottom: 14px"
-            >
-              <div class="logo-leaf">📖</div>
-              Penerbit Nusantara
-            </a>
-            <p>
-              Mitra terpercaya untuk para penulis Indonesia dalam mewujudkan
-              karya terbaik mereka sejak 2013.
-            </p>
-          </div>
-          <div class="footer-col">
-            <h4>Navigasi</h4>
-            <ul>
-              <li><a href="#home">Beranda</a></li>
-              <li><a href="#services">Layanan</a></li>
-              <li><a href="#catalog">Katalog</a></li>
-              <li><a href="#about">Tentang</a></li>
-              <li><a href="#contact">Kontak</a></li>
-            </ul>
-          </div>
-          <div class="footer-col">
-            <h4>Layanan</h4>
-            <ul>
-              <li><a href="#">Editing</a></li>
-              <li><a href="#">Layout & Desain</a></li>
-              <li><a href="#">Pendaftaran ISBN</a></li>
-              <li><a href="#">Cetak Buku</a></li>
-              <li><a href="#">Distribusi</a></li>
-            </ul>
-          </div>
-          <div class="footer-col">
-            <h4>Informasi</h4>
-            <ul>
-              <li><a href="#">Kebijakan Privasi</a></li>
-              <li><a href="#">Syarat & Ketentuan</a></li>
-              <li><a href="#">FAQ</a></li>
-              <li><a href="#">Blog</a></li>
-              <li><a href="#">Karir</a></li>
-            </ul>
-          </div>
-        </div>
-        <div class="footer-bottom">
-          <p>© 2024 Penerbit Nusantara. Hak cipta dilindungi undang-undang.</p>
-          <div class="social-links">
-            <a class="social-link" href="#" aria-label="Instagram">📸</a>
-            <a class="social-link" href="#" aria-label="Facebook">👥</a>
-            <a class="social-link" href="#" aria-label="Twitter">🐦</a>
-            <a class="social-link" href="#" aria-label="YouTube">▶️</a>
-            <a class="social-link" href="#" aria-label="TikTok">🎵</a>
-          </div>
+      <div class="footer-bottom">
+        <span>© 2025 NusaKata. Semua hak dilindungi.</span>
+        <div class="social-links">
+          <a href="#" class="social-btn" title="Instagram">IG</a>
+          <a href="#" class="social-btn" title="Facebook">FB</a>
+          <a href="#" class="social-btn" title="WhatsApp">WA</a>
+          <a href="#" class="social-btn" title="YouTube">YT</a>
         </div>
       </div>
     </footer>
 
-    <!-- ══════════ CART DRAWER ══════════ -->
-    <div class="cart-overlay" id="cartOverlay"></div>
-    <div class="cart-drawer" id="cartDrawer">
-      <div class="cart-header">
-        <h2>🛒 Keranjang Belanja</h2>
-        <button class="cart-close" id="cartClose">✕</button>
-      </div>
-      <div class="cart-items" id="cartItems"></div>
-      <div class="cart-footer" id="cartFooter" style="display: none">
-        <div class="cart-subtotal">
-          <span>Total Belanja</span>
-          <strong id="cartTotal">Rp 0</strong>
-        </div>
-        <button class="checkout-btn" onclick="checkout()">
-          Checkout Sekarang →
-        </button>
-      </div>
-    </div>
-
-    <!-- ══════════ TOAST ══════════ -->
-    <div class="toast" id="toast"></div>
+    <!-- FLOATING CART -->
+    <button class="floating-cart" title="Keranjang Belanja">
+      <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+        <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+        <line x1="3" y1="6" x2="21" y2="6" />
+        <path d="M16 10a4 4 0 0 1-8 0" />
+      </svg>
+      <span class="floating-badge">3</span>
+    </button>
 
     <script>
-      // ── DATA ──────────────────────────────────────────────
-      const books = [
-        {
-          id: 1,
-          title: "Layar Terkembang",
-          author: "Sutan Takdir Alisjahbana",
-          price: 89000,
-          category: "sastra",
-          color: "linear-gradient(145deg,#2d6a4f,#1b4332)",
-          emoji: "🌊",
-        },
-        {
-          id: 2,
-          title: "Atomic Habits",
-          author: "James Clear",
-          price: 125000,
-          category: "nonfiksi",
-          color: "linear-gradient(145deg,#4a4e69,#22223b)",
-          emoji: "⚛️",
-        },
-        {
-          id: 3,
-          title: "Matematika Dasar SMA",
-          author: "Dr. Budi Santoso",
-          price: 76000,
-          category: "edukasi",
-          color: "linear-gradient(145deg,#c77dff,#7b2d8b)",
-          emoji: "📐",
-        },
-        {
-          id: 4,
-          title: "Bumi Manusia",
-          author: "Pramoedya Ananta Toer",
-          price: 98000,
-          category: "sastra",
-          color: "linear-gradient(145deg,#e76f51,#ae3a1d)",
-          emoji: "🌏",
-        },
-        {
-          id: 5,
-          title: "Deep Work",
-          author: "Cal Newport",
-          price: 115000,
-          category: "nonfiksi",
-          color: "linear-gradient(145deg,#2b9348,#007f5f)",
-          emoji: "🧠",
-        },
-        {
-          id: 6,
-          title: "Fisika Kuantum",
-          author: "Prof. Andi Kurniawan",
-          price: 145000,
-          category: "edukasi",
-          color: "linear-gradient(145deg,#457b9d,#1d3557)",
-          emoji: "⚡",
-        },
-        {
-          id: 7,
-          title: "Perahu Kertas",
-          author: "Dee Lestari",
-          price: 88000,
-          category: "sastra",
-          color: "linear-gradient(145deg,#f4a261,#e76f51)",
-          emoji: "⛵",
-        },
-        {
-          id: 8,
-          title: "The Psychology of Money",
-          author: "Morgan Housel",
-          price: 132000,
-          category: "nonfiksi",
-          color: "linear-gradient(145deg,#606c38,#283618)",
-          emoji: "💰",
-        },
-      ];
-
-      let cart = [];
-      let activeFilter = "all";
-
-      // ── FORMAT CURRENCY ────────────────────────────────────
-      function formatRp(n) {
-        return "Rp " + n.toLocaleString("id-ID");
+      function toggleMenu() {
+        const menu = document.getElementById("mobileMenu");
+        menu.classList.toggle("open");
       }
 
-      // ── RENDER BOOKS ───────────────────────────────────────
-      function renderBooks() {
-        const grid = document.getElementById("booksGrid");
-        const filtered =
-          activeFilter === "all"
-            ? books
-            : books.filter((b) => b.category === activeFilter);
-        grid.innerHTML = filtered
-          .map(
-            (book) => `
-    <div class="book-card reveal" data-id="${book.id}">
-      <div class="book-cover" style="background:${book.color}">
-        <div class="book-cover-text">${book.emoji}<br><br>${book.title}</div>
-      </div>
-      <div class="book-info">
-        <div class="book-category">${catLabel(book.category)}</div>
-        <div class="book-title">${book.title}</div>
-        <div class="book-author">— ${book.author}</div>
-        <div class="book-footer">
-          <div class="book-price">${formatRp(book.price)}</div>
-          <button class="add-cart-btn" onclick="addToCart(${book.id}, this)">+ Keranjang</button>
-        </div>
-      </div>
-    </div>
-  `,
-          )
-          .join("");
-        observeReveal();
-      }
-
-      function catLabel(c) {
-        return (
-          { sastra: "Sastra", nonfiksi: "Non-Fiksi", edukasi: "Edukasi" }[c] ||
-          c
-        );
-      }
-
-      // ── FILTER ────────────────────────────────────────────
-      document.querySelectorAll(".filter-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          document
-            .querySelectorAll(".filter-btn")
-            .forEach((b) => b.classList.remove("active"));
-          btn.classList.add("active");
-          activeFilter = btn.dataset.filter;
-          renderBooks();
-        });
-      });
-
-      // ── CART ──────────────────────────────────────────────
-      function addToCart(id, btn) {
-        const book = books.find((b) => b.id === id);
-        const existing = cart.find((c) => c.id === id);
-        if (existing) {
-          existing.qty++;
-        } else {
-          cart.push({ ...book, qty: 1 });
-        }
-        updateCartUI();
-        btn.textContent = "✓ Ditambahkan";
-        btn.classList.add("added");
-        setTimeout(() => {
-          btn.textContent = "+ Keranjang";
-          btn.classList.remove("added");
-        }, 1500);
-        showToast(`"${book.title}" ditambahkan ke keranjang 🎉`);
-      }
-
-      function removeFromCart(id) {
-        cart = cart.filter((c) => c.id !== id);
-        updateCartUI();
-        renderCartItems();
-      }
-
-      function changeQty(id, delta) {
-        const item = cart.find((c) => c.id === id);
-        if (!item) return;
-        item.qty += delta;
-        if (item.qty <= 0) {
-          removeFromCart(id);
-          return;
-        }
-        updateCartUI();
-        renderCartItems();
-      }
-
-      function updateCartUI() {
-        const total = cart.reduce((s, c) => s + c.qty, 0);
-        const countEl = document.getElementById("cartCount");
-        countEl.textContent = total;
-        countEl.style.display = total > 0 ? "flex" : "none";
-        if (total > 0) {
-          countEl.classList.add("bounce");
-          setTimeout(() => countEl.classList.remove("bounce"), 400);
-        }
-        renderCartItems();
-      }
-
-      function renderCartItems() {
-        const el = document.getElementById("cartItems");
-        const footer = document.getElementById("cartFooter");
-        if (cart.length === 0) {
-          el.innerHTML = `<div class="cart-empty"><div class="empty-icon">🛒</div><p>Keranjang belanja Anda masih kosong.<br>Yuk, pilih buku favorit Anda!</p></div>`;
-          footer.style.display = "none";
-          return;
-        }
-        el.innerHTML = cart
-          .map(
-            (item) => `
-    <div class="cart-item">
-      <div class="cart-item-img" style="background:${item.color}">${item.emoji}</div>
-      <div class="cart-item-info">
-        <div class="cart-item-title">${item.title}</div>
-        <div class="cart-item-author">${item.author}</div>
-        <div class="cart-item-row">
-          <div class="cart-item-price">${formatRp(item.price * item.qty)}</div>
-          <div class="qty-ctrl">
-            <button class="qty-btn" onclick="changeQty(${item.id},-1)">−</button>
-            <span class="qty-num">${item.qty}</span>
-            <button class="qty-btn" onclick="changeQty(${item.id},1)">+</button>
-            <button class="cart-remove" onclick="removeFromCart(${item.id})">🗑</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  `,
-          )
-          .join("");
-        const totalPrice = cart.reduce((s, c) => s + c.price * c.qty, 0);
-        document.getElementById("cartTotal").textContent = formatRp(totalPrice);
-        footer.style.display = "block";
-      }
-
-      function openCart() {
-        document.getElementById("cartDrawer").classList.add("open");
-        document.getElementById("cartOverlay").classList.add("open");
-        document.body.style.overflow = "hidden";
-        renderCartItems();
-      }
-      function closeCart() {
-        document.getElementById("cartDrawer").classList.remove("open");
-        document.getElementById("cartOverlay").classList.remove("open");
-        document.body.style.overflow = "";
-      }
-
-      document.getElementById("cartBtn").addEventListener("click", openCart);
-      document.getElementById("cartClose").addEventListener("click", closeCart);
-      document
-        .getElementById("cartOverlay")
-        .addEventListener("click", closeCart);
-
-      function checkout() {
-        showToast("Fitur checkout akan segera hadir! 🚀");
-        closeCart();
-      }
-
-      // ── TOAST ─────────────────────────────────────────────
-      function showToast(msg) {
-        const t = document.getElementById("toast");
-        t.textContent = msg;
-        t.classList.add("show");
-        setTimeout(() => t.classList.remove("show"), 2800);
-      }
-
-      // ── NAVBAR SCROLL ─────────────────────────────────────
-      window.addEventListener("scroll", () => {
-        document
-          .getElementById("navbar")
-          .classList.toggle("scrolled", window.scrollY > 20);
-      });
-
-      // ── HAMBURGER ─────────────────────────────────────────
-      const ham = document.getElementById("hamburger");
-      const mob = document.getElementById("mobileMenu");
-      ham.addEventListener("click", () => {
-        ham.classList.toggle("open");
-        mob.classList.toggle("open");
-      });
-      mob.querySelectorAll("a").forEach((a) => {
-        a.addEventListener("click", () => {
-          ham.classList.remove("open");
-          mob.classList.remove("open");
-        });
-      });
-
-      // ── CONTACT FORM ──────────────────────────────────────
-      document
-        .getElementById("contactForm")
-        .addEventListener("submit", function (e) {
+      // Category pill active state
+      document.querySelectorAll(".cat-pill").forEach((pill) => {
+        pill.addEventListener("click", function (e) {
           e.preventDefault();
-          const btn = this.querySelector(".form-submit");
-          btn.textContent = "Mengirim...";
-          btn.disabled = true;
+          document
+            .querySelectorAll(".cat-pill")
+            .forEach((p) => p.classList.remove("active"));
+          this.classList.add("active");
+        });
+      });
+
+      // Add to cart feedback
+      document.querySelectorAll(".btn-cart").forEach((btn) => {
+        btn.addEventListener("click", function (e) {
+          e.preventDefault();
+          this.style.background = "var(--green-400)";
+          this.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" width="14" height="14"><polyline points="20 6 9 17 4 12"/></svg>`;
           setTimeout(() => {
-            btn.textContent = "✓ Pesan Terkirim!";
-            btn.style.background = "var(--green-400)";
-            this.reset();
-            showToast("Terima kasih! Kami akan segera menghubungi Anda 💚");
-            setTimeout(() => {
-              btn.textContent = "Kirim Pesan 📨";
-              btn.style.background = "";
-              btn.disabled = false;
-            }, 3000);
+            this.style.background = "";
+            this.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="14" height="14"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>`;
           }, 1200);
         });
-
-      // ── SCROLL REVEAL ─────────────────────────────────────
-      function observeReveal() {
-        const els = document.querySelectorAll(".reveal:not(.visible)");
-        const obs = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((e, i) => {
-              if (e.isIntersecting) {
-                setTimeout(() => e.target.classList.add("visible"), i * 80);
-                obs.unobserve(e.target);
-              }
-            });
-          },
-          { threshold: 0.1 },
-        );
-        els.forEach((el) => obs.observe(el));
-      }
-
-      // ── INIT ──────────────────────────────────────────────
-      renderBooks();
-      observeReveal();
+      });
     </script>
   </body>
 </html>
