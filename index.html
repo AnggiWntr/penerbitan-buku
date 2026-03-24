@@ -1,0 +1,1963 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Penerbit Nusantara — Terbitkan Karya Terbaik Anda</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap");
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      :root {
+        --green-900: #0d2b1e;
+        --green-800: #14422d;
+        --green-700: #1a5c3c;
+        --green-600: #217a4f;
+        --green-500: #2a9d6d;
+        --green-400: #4db888;
+        --green-200: #b6e8d3;
+        --green-100: #e0f5ed;
+        --green-50: #f2fbf7;
+        --cream: #faf8f3;
+        --sand: #f0ece0;
+        --gray-700: #374151;
+        --gray-500: #6b7280;
+        --gray-300: #d1d5db;
+        --gray-100: #f3f4f6;
+        --white: #ffffff;
+        --shadow-sm: 0 2px 8px rgba(13, 43, 30, 0.08);
+        --shadow-md: 0 6px 24px rgba(13, 43, 30, 0.12);
+        --shadow-lg: 0 16px 48px rgba(13, 43, 30, 0.16);
+        --radius: 14px;
+        --radius-sm: 8px;
+        --transition: 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+        --font-display: "Playfair Display", Georgia, serif;
+        --font-body: "DM Sans", system-ui, sans-serif;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: var(--font-body);
+        background: var(--cream);
+        color: var(--gray-700);
+        line-height: 1.65;
+        overflow-x: hidden;
+      }
+
+      /* ── CONTAINER ── */
+      .container {
+        max-width: 1160px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      /* ── NAVBAR ── */
+      .navbar {
+        position: sticky;
+        top: 0;
+        z-index: 900;
+        background: rgba(250, 248, 243, 0.92);
+        backdrop-filter: blur(14px);
+        border-bottom: 1px solid rgba(42, 157, 109, 0.12);
+        transition: box-shadow var(--transition);
+      }
+      .navbar.scrolled {
+        box-shadow: var(--shadow-md);
+      }
+
+      .nav-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 68px;
+      }
+
+      .logo {
+        font-family: var(--font-display);
+        font-size: 1.35rem;
+        font-weight: 700;
+        color: var(--green-800);
+        text-decoration: none;
+        letter-spacing: -0.3px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .logo-leaf {
+        width: 32px;
+        height: 32px;
+        background: var(--green-600);
+        border-radius: 50% 50% 50% 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.9rem;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 2px;
+        list-style: none;
+      }
+      .nav-links a {
+        display: block;
+        padding: 6px 14px;
+        font-size: 0.9rem;
+        font-weight: 500;
+        color: var(--gray-700);
+        text-decoration: none;
+        border-radius: 50px;
+        transition:
+          background var(--transition),
+          color var(--transition);
+      }
+      .nav-links a:hover {
+        background: var(--green-100);
+        color: var(--green-700);
+      }
+
+      .nav-right {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .cart-btn {
+        position: relative;
+        background: var(--green-600);
+        color: var(--white);
+        border: none;
+        border-radius: 50px;
+        padding: 8px 18px 8px 14px;
+        font-family: var(--font-body);
+        font-size: 0.875rem;
+        font-weight: 600;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        transition:
+          background var(--transition),
+          transform var(--transition);
+      }
+      .cart-btn:hover {
+        background: var(--green-700);
+        transform: translateY(-1px);
+      }
+      .cart-count {
+        position: absolute;
+        top: -7px;
+        right: -7px;
+        background: #e84a2f;
+        color: var(--white);
+        font-size: 0.68rem;
+        font-weight: 700;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 2px solid var(--cream);
+        transition: transform var(--transition);
+      }
+      .cart-count.bounce {
+        animation: bounce 0.4s ease;
+      }
+      @keyframes bounce {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.4);
+        }
+      }
+
+      .hamburger {
+        display: none;
+        flex-direction: column;
+        gap: 5px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 6px;
+      }
+      .hamburger span {
+        display: block;
+        width: 24px;
+        height: 2px;
+        background: var(--green-800);
+        border-radius: 2px;
+        transition:
+          transform var(--transition),
+          opacity var(--transition);
+      }
+      .hamburger.open span:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+      }
+      .hamburger.open span:nth-child(2) {
+        opacity: 0;
+      }
+      .hamburger.open span:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
+      }
+
+      .mobile-menu {
+        display: none;
+        flex-direction: column;
+        gap: 4px;
+        padding: 12px 20px 18px;
+        border-top: 1px solid var(--green-100);
+        background: var(--cream);
+      }
+      .mobile-menu.open {
+        display: flex;
+      }
+      .mobile-menu a {
+        padding: 10px 14px;
+        font-weight: 500;
+        color: var(--gray-700);
+        text-decoration: none;
+        border-radius: var(--radius-sm);
+        transition: background var(--transition);
+      }
+      .mobile-menu a:hover {
+        background: var(--green-100);
+        color: var(--green-700);
+      }
+
+      /* ── HERO ── */
+      .hero {
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(
+          135deg,
+          var(--green-900) 0%,
+          var(--green-700) 60%,
+          var(--green-500) 100%
+        );
+        padding: 100px 0 80px;
+        color: var(--white);
+      }
+      .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      }
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        gap: 60px;
+        position: relative;
+      }
+      .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        color: var(--green-200);
+        font-size: 0.8rem;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        padding: 5px 14px;
+        border-radius: 50px;
+        margin-bottom: 20px;
+      }
+      .hero h1 {
+        font-family: var(--font-display);
+        font-size: clamp(2.2rem, 5vw, 3.4rem);
+        font-weight: 700;
+        line-height: 1.18;
+        margin-bottom: 20px;
+        color: var(--white);
+      }
+      .hero h1 em {
+        font-style: italic;
+        color: var(--green-200);
+      }
+      .hero p {
+        font-size: 1.05rem;
+        color: rgba(255, 255, 255, 0.8);
+        max-width: 440px;
+        margin-bottom: 36px;
+      }
+      .hero-ctas {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .btn-primary {
+        background: var(--white);
+        color: var(--green-800);
+        border: none;
+        border-radius: 50px;
+        padding: 13px 30px;
+        font-family: var(--font-body);
+        font-size: 0.95rem;
+        font-weight: 700;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-block;
+        transition:
+          transform var(--transition),
+          box-shadow var(--transition),
+          background var(--transition);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+      }
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+        background: var(--green-50);
+      }
+
+      .btn-outline {
+        background: transparent;
+        color: var(--white);
+        border: 2px solid rgba(255, 255, 255, 0.4);
+        border-radius: 50px;
+        padding: 11px 28px;
+        font-family: var(--font-body);
+        font-size: 0.95rem;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-block;
+        transition:
+          border-color var(--transition),
+          background var(--transition),
+          transform var(--transition);
+      }
+      .btn-outline:hover {
+        border-color: var(--white);
+        background: rgba(255, 255, 255, 0.1);
+        transform: translateY(-2px);
+      }
+
+      /* hero visual */
+      .hero-visual {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      .books-stack {
+        position: relative;
+        width: 260px;
+        height: 320px;
+      }
+      .book-3d {
+        position: absolute;
+        border-radius: 4px 8px 8px 4px;
+        box-shadow: -4px 4px 20px rgba(0, 0, 0, 0.4);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--font-display);
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--white);
+        text-align: center;
+        padding: 10px;
+        writing-mode: horizontal-tb;
+        transition: transform 0.6s ease;
+      }
+      .book-3d:nth-child(1) {
+        width: 160px;
+        height: 210px;
+        background: linear-gradient(145deg, #3a7d5a, #1a5c3c);
+        top: 30px;
+        left: 20px;
+        transform: rotate(-6deg);
+      }
+      .book-3d:nth-child(2) {
+        width: 155px;
+        height: 200px;
+        background: linear-gradient(145deg, #c5a55a, #9c7a30);
+        top: 20px;
+        left: 70px;
+        transform: rotate(3deg);
+      }
+      .book-3d:nth-child(3) {
+        width: 150px;
+        height: 195px;
+        background: linear-gradient(145deg, #5b7fa6, #2d5278);
+        top: 50px;
+        left: 110px;
+        transform: rotate(8deg);
+      }
+      .books-stack:hover .book-3d:nth-child(1) {
+        transform: rotate(-10deg) translateY(-10px);
+      }
+      .books-stack:hover .book-3d:nth-child(2) {
+        transform: rotate(0deg) translateY(-20px);
+      }
+      .books-stack:hover .book-3d:nth-child(3) {
+        transform: rotate(12deg) translateY(-10px);
+      }
+
+      .hero-stats {
+        display: flex;
+        gap: 32px;
+        margin-top: 48px;
+      }
+      .stat {
+        text-align: left;
+      }
+      .stat-num {
+        font-family: var(--font-display);
+        font-size: 2rem;
+        font-weight: 700;
+        color: var(--green-200);
+        line-height: 1;
+      }
+      .stat-label {
+        font-size: 0.78rem;
+        color: rgba(255, 255, 255, 0.65);
+        margin-top: 2px;
+      }
+
+      /* ── SECTION BASE ── */
+      section {
+        padding: 80px 0;
+      }
+      .section-label {
+        display: inline-block;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--green-600);
+        margin-bottom: 10px;
+      }
+      .section-title {
+        font-family: var(--font-display);
+        font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+        font-weight: 700;
+        color: var(--green-900);
+        line-height: 1.2;
+        margin-bottom: 14px;
+      }
+      .section-sub {
+        color: var(--gray-500);
+        font-size: 1rem;
+        max-width: 520px;
+      }
+
+      /* ── SERVICES ── */
+      #services {
+        background: var(--white);
+      }
+      .services-header {
+        text-align: center;
+        margin-bottom: 52px;
+      }
+      .services-header .section-sub {
+        margin: 0 auto;
+      }
+
+      .services-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 24px;
+      }
+      .service-card {
+        background: var(--cream);
+        border: 1px solid var(--green-100);
+        border-radius: var(--radius);
+        padding: 32px 28px;
+        transition:
+          transform var(--transition),
+          box-shadow var(--transition),
+          border-color var(--transition);
+        cursor: default;
+      }
+      .service-card:hover {
+        transform: translateY(-6px);
+        box-shadow: var(--shadow-lg);
+        border-color: var(--green-300);
+      }
+      .service-icon {
+        width: 54px;
+        height: 54px;
+        background: var(--green-100);
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.6rem;
+        margin-bottom: 20px;
+        transition: background var(--transition);
+      }
+      .service-card:hover .service-icon {
+        background: var(--green-200);
+      }
+      .service-card h3 {
+        font-family: var(--font-display);
+        font-size: 1.15rem;
+        font-weight: 600;
+        color: var(--green-900);
+        margin-bottom: 10px;
+      }
+      .service-card p {
+        font-size: 0.88rem;
+        color: var(--gray-500);
+        line-height: 1.6;
+      }
+
+      /* ── CATALOG ── */
+      #catalog {
+        background: var(--green-50);
+      }
+      .catalog-header {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        margin-bottom: 40px;
+        flex-wrap: wrap;
+        gap: 16px;
+      }
+      .catalog-filter {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .filter-btn {
+        background: var(--white);
+        color: var(--gray-700);
+        border: 1px solid var(--gray-300);
+        border-radius: 50px;
+        padding: 6px 16px;
+        font-size: 0.82rem;
+        font-weight: 500;
+        cursor: pointer;
+        font-family: var(--font-body);
+        transition:
+          background var(--transition),
+          color var(--transition),
+          border-color var(--transition);
+      }
+      .filter-btn.active,
+      .filter-btn:hover {
+        background: var(--green-600);
+        color: var(--white);
+        border-color: var(--green-600);
+      }
+
+      .books-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+        gap: 24px;
+      }
+      .book-card {
+        background: var(--white);
+        border-radius: var(--radius);
+        overflow: hidden;
+        box-shadow: var(--shadow-sm);
+        border: 1px solid rgba(0, 0, 0, 0.04);
+        transition:
+          transform var(--transition),
+          box-shadow var(--transition);
+        display: flex;
+        flex-direction: column;
+      }
+      .book-card:hover {
+        transform: translateY(-6px);
+        box-shadow: var(--shadow-lg);
+      }
+
+      .book-cover {
+        width: 100%;
+        aspect-ratio: 3/4;
+        object-fit: cover;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--font-display);
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--white);
+        text-align: center;
+        padding: 16px;
+        position: relative;
+        overflow: hidden;
+      }
+      .book-cover::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to bottom,
+          transparent 50%,
+          rgba(0, 0, 0, 0.35) 100%
+        );
+      }
+      .book-cover-text {
+        position: relative;
+        z-index: 1;
+      }
+
+      .book-info {
+        padding: 16px;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+      }
+      .book-category {
+        font-size: 0.7rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--green-600);
+        margin-bottom: 5px;
+      }
+      .book-title {
+        font-family: var(--font-display);
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: var(--green-900);
+        margin-bottom: 4px;
+        line-height: 1.3;
+      }
+      .book-author {
+        font-size: 0.78rem;
+        color: var(--gray-500);
+        margin-bottom: 14px;
+      }
+      .book-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: auto;
+      }
+      .book-price {
+        font-size: 1rem;
+        font-weight: 700;
+        color: var(--green-700);
+      }
+
+      .add-cart-btn {
+        background: var(--green-600);
+        color: var(--white);
+        border: none;
+        border-radius: 50px;
+        padding: 7px 14px;
+        font-size: 0.78rem;
+        font-weight: 600;
+        cursor: pointer;
+        font-family: var(--font-body);
+        transition:
+          background var(--transition),
+          transform var(--transition);
+      }
+      .add-cart-btn:hover {
+        background: var(--green-700);
+        transform: scale(1.05);
+      }
+      .add-cart-btn:active {
+        transform: scale(0.96);
+      }
+      .add-cart-btn.added {
+        background: var(--green-400);
+      }
+
+      /* ── CART MODAL ── */
+      .cart-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(13, 43, 30, 0.45);
+        z-index: 1000;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity var(--transition);
+        backdrop-filter: blur(3px);
+      }
+      .cart-overlay.open {
+        opacity: 1;
+        pointer-events: all;
+      }
+
+      .cart-drawer {
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: min(420px, 100vw);
+        background: var(--white);
+        z-index: 1001;
+        transform: translateX(100%);
+        transition: transform 0.36s cubic-bezier(0.4, 0, 0.2, 1);
+        display: flex;
+        flex-direction: column;
+        box-shadow: -8px 0 40px rgba(0, 0, 0, 0.2);
+      }
+      .cart-drawer.open {
+        transform: translateX(0);
+      }
+
+      .cart-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 24px;
+        border-bottom: 1px solid var(--green-100);
+        background: var(--green-900);
+        color: var(--white);
+      }
+      .cart-header h2 {
+        font-family: var(--font-display);
+        font-size: 1.2rem;
+      }
+      .cart-close {
+        background: rgba(255, 255, 255, 0.15);
+        border: none;
+        color: var(--white);
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        font-size: 1.1rem;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background var(--transition);
+      }
+      .cart-close:hover {
+        background: rgba(255, 255, 255, 0.25);
+      }
+
+      .cart-items {
+        flex: 1;
+        overflow-y: auto;
+        padding: 16px 24px;
+      }
+      .cart-empty {
+        text-align: center;
+        padding: 60px 20px;
+        color: var(--gray-500);
+      }
+      .cart-empty .empty-icon {
+        font-size: 3rem;
+        margin-bottom: 12px;
+      }
+      .cart-empty p {
+        font-size: 0.9rem;
+      }
+
+      .cart-item {
+        display: flex;
+        gap: 14px;
+        padding: 16px 0;
+        border-bottom: 1px solid var(--green-50);
+        animation: slideIn 0.25s ease;
+      }
+      @keyframes slideIn {
+        from {
+          opacity: 0;
+          transform: translateX(20px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      .cart-item-img {
+        width: 58px;
+        height: 76px;
+        border-radius: 6px;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.5rem;
+        font-family: var(--font-display);
+        color: var(--white);
+        font-weight: 700;
+        text-align: center;
+        padding: 4px;
+      }
+      .cart-item-info {
+        flex: 1;
+        min-width: 0;
+      }
+      .cart-item-title {
+        font-size: 0.88rem;
+        font-weight: 600;
+        color: var(--green-900);
+        margin-bottom: 2px;
+      }
+      .cart-item-author {
+        font-size: 0.75rem;
+        color: var(--gray-500);
+        margin-bottom: 8px;
+      }
+      .cart-item-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .cart-item-price {
+        font-size: 0.9rem;
+        font-weight: 700;
+        color: var(--green-700);
+      }
+
+      .qty-ctrl {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .qty-btn {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        border: 1.5px solid var(--green-200);
+        background: var(--white);
+        color: var(--green-700);
+        font-size: 1rem;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition:
+          background var(--transition),
+          border-color var(--transition);
+        font-family: var(--font-body);
+        line-height: 1;
+      }
+      .qty-btn:hover {
+        background: var(--green-100);
+        border-color: var(--green-400);
+      }
+      .qty-num {
+        font-size: 0.88rem;
+        font-weight: 600;
+        min-width: 18px;
+        text-align: center;
+      }
+
+      .cart-remove {
+        background: none;
+        border: none;
+        color: var(--gray-300);
+        cursor: pointer;
+        font-size: 1rem;
+        transition: color var(--transition);
+      }
+      .cart-remove:hover {
+        color: #e84a2f;
+      }
+
+      .cart-footer {
+        padding: 20px 24px;
+        border-top: 1px solid var(--green-100);
+        background: var(--green-50);
+      }
+      .cart-subtotal {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 16px;
+      }
+      .cart-subtotal span {
+        font-size: 0.9rem;
+        color: var(--gray-500);
+      }
+      .cart-subtotal strong {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: var(--green-900);
+      }
+
+      .checkout-btn {
+        width: 100%;
+        background: var(--green-600);
+        color: var(--white);
+        border: none;
+        border-radius: var(--radius-sm);
+        padding: 14px;
+        font-family: var(--font-body);
+        font-size: 0.95rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition:
+          background var(--transition),
+          transform var(--transition);
+      }
+      .checkout-btn:hover {
+        background: var(--green-700);
+        transform: translateY(-1px);
+      }
+
+      /* ── ABOUT ── */
+      #about {
+        background: var(--white);
+      }
+      .about-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 64px;
+        align-items: center;
+      }
+      .about-visual {
+        position: relative;
+      }
+      .about-img-wrap {
+        background: linear-gradient(135deg, var(--green-800), var(--green-600));
+        border-radius: var(--radius);
+        aspect-ratio: 4/3;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }
+      .about-pattern {
+        font-size: 6rem;
+        opacity: 0.15;
+        position: absolute;
+      }
+      .about-stats-card {
+        position: absolute;
+        bottom: -20px;
+        right: -20px;
+        background: var(--white);
+        border-radius: var(--radius);
+        padding: 20px 24px;
+        box-shadow: var(--shadow-lg);
+        border: 1px solid var(--green-100);
+      }
+      .about-stats-card .stat-num {
+        font-size: 1.6rem;
+      }
+      .about-stats-card .stat-label {
+        font-size: 0.75rem;
+      }
+
+      .about-content .section-sub {
+        margin-bottom: 24px;
+      }
+      .about-features {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .about-features li {
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+        font-size: 0.9rem;
+        color: var(--gray-700);
+      }
+      .check-icon {
+        width: 22px;
+        height: 22px;
+        background: var(--green-100);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.7rem;
+        color: var(--green-600);
+        flex-shrink: 0;
+        margin-top: 1px;
+      }
+
+      /* ── CONTACT ── */
+      #contact {
+        background: var(--green-50);
+      }
+      .contact-grid {
+        display: grid;
+        grid-template-columns: 1fr 1.4fr;
+        gap: 60px;
+        align-items: start;
+      }
+      .contact-info h3 {
+        font-family: var(--font-display);
+        font-size: 1.5rem;
+        color: var(--green-900);
+        margin-bottom: 14px;
+      }
+      .contact-info p {
+        color: var(--gray-500);
+        font-size: 0.9rem;
+        margin-bottom: 28px;
+      }
+      .contact-detail {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 14px;
+        font-size: 0.88rem;
+        color: var(--gray-700);
+      }
+      .contact-detail-icon {
+        width: 38px;
+        height: 38px;
+        background: var(--green-100);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1rem;
+        flex-shrink: 0;
+      }
+
+      .contact-form {
+        background: var(--white);
+        border-radius: var(--radius);
+        padding: 36px;
+        box-shadow: var(--shadow-md);
+        border: 1px solid var(--green-100);
+      }
+      .form-group {
+        margin-bottom: 20px;
+      }
+      .form-group label {
+        display: block;
+        font-size: 0.82rem;
+        font-weight: 600;
+        color: var(--green-800);
+        margin-bottom: 6px;
+      }
+      .form-group input,
+      .form-group textarea {
+        width: 100%;
+        border: 1.5px solid var(--gray-300);
+        border-radius: var(--radius-sm);
+        padding: 11px 14px;
+        font-family: var(--font-body);
+        font-size: 0.9rem;
+        color: var(--gray-700);
+        background: var(--white);
+        transition:
+          border-color var(--transition),
+          box-shadow var(--transition);
+        outline: none;
+        resize: none;
+      }
+      .form-group input:focus,
+      .form-group textarea:focus {
+        border-color: var(--green-500);
+        box-shadow: 0 0 0 3px rgba(42, 157, 109, 0.12);
+      }
+      .form-group textarea {
+        height: 120px;
+      }
+
+      .form-submit {
+        width: 100%;
+        background: var(--green-600);
+        color: var(--white);
+        border: none;
+        border-radius: var(--radius-sm);
+        padding: 13px;
+        font-family: var(--font-body);
+        font-size: 0.95rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition:
+          background var(--transition),
+          transform var(--transition);
+      }
+      .form-submit:hover {
+        background: var(--green-700);
+        transform: translateY(-1px);
+      }
+
+      /* ── FOOTER ── */
+      footer {
+        background: var(--green-900);
+        color: rgba(255, 255, 255, 0.7);
+        padding: 56px 0 28px;
+      }
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr 1fr;
+        gap: 40px;
+        margin-bottom: 48px;
+      }
+      .footer-brand .logo {
+        color: var(--white);
+        margin-bottom: 14px;
+        display: flex;
+      }
+      .footer-brand p {
+        font-size: 0.85rem;
+        line-height: 1.7;
+        color: rgba(255, 255, 255, 0.55);
+        max-width: 260px;
+      }
+      .footer-col h4 {
+        font-size: 0.82rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--green-300);
+        margin-bottom: 16px;
+      }
+      .footer-col ul {
+        list-style: none;
+      }
+      .footer-col ul li {
+        margin-bottom: 9px;
+      }
+      .footer-col ul li a {
+        font-size: 0.85rem;
+        color: rgba(255, 255, 255, 0.55);
+        text-decoration: none;
+        transition: color var(--transition);
+      }
+      .footer-col ul li a:hover {
+        color: var(--white);
+      }
+
+      .footer-bottom {
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        padding-top: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      .footer-bottom p {
+        font-size: 0.8rem;
+        color: rgba(255, 255, 255, 0.35);
+      }
+      .social-links {
+        display: flex;
+        gap: 10px;
+      }
+      .social-link {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.07);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        font-size: 0.85rem;
+        transition:
+          background var(--transition),
+          transform var(--transition);
+      }
+      .social-link:hover {
+        background: rgba(255, 255, 255, 0.15);
+        transform: translateY(-2px);
+      }
+
+      /* ── TOAST ── */
+      .toast {
+        position: fixed;
+        bottom: 24px;
+        left: 50%;
+        transform: translateX(-50%) translateY(80px);
+        background: var(--green-800);
+        color: var(--white);
+        padding: 12px 22px;
+        border-radius: 50px;
+        font-size: 0.88rem;
+        font-weight: 500;
+        z-index: 2000;
+        box-shadow: var(--shadow-lg);
+        transition:
+          transform var(--transition),
+          opacity var(--transition);
+        opacity: 0;
+        pointer-events: none;
+        white-space: nowrap;
+      }
+      .toast.show {
+        transform: translateX(-50%) translateY(0);
+        opacity: 1;
+      }
+
+      /* ── SCROLL REVEAL ── */
+      .reveal {
+        opacity: 0;
+        transform: translateY(28px);
+        transition:
+          opacity 0.6s ease,
+          transform 0.6s ease;
+      }
+      .reveal.visible {
+        opacity: 1;
+        transform: none;
+      }
+
+      /* ── RESPONSIVE ── */
+      @media (max-width: 900px) {
+        .hero-grid {
+          grid-template-columns: 1fr;
+          gap: 40px;
+        }
+        .hero-visual {
+          display: none;
+        }
+        .about-grid {
+          grid-template-columns: 1fr;
+        }
+        .about-visual {
+          display: none;
+        }
+        .contact-grid {
+          grid-template-columns: 1fr;
+        }
+        .footer-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      @media (max-width: 680px) {
+        .nav-links {
+          display: none;
+        }
+        .hamburger {
+          display: flex;
+        }
+        section {
+          padding: 60px 0;
+        }
+        .hero {
+          padding: 70px 0 60px;
+        }
+        .hero-stats {
+          gap: 20px;
+        }
+        .footer-grid {
+          grid-template-columns: 1fr;
+        }
+        .books-grid {
+          grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        }
+        .catalog-header {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ══════════ NAVBAR ══════════ -->
+    <nav class="navbar" id="navbar">
+      <div class="container">
+        <div class="nav-inner">
+          <a class="logo" href="#home">
+            <div class="logo-leaf">📖</div>
+            Penerbit&nbsp;<span style="color: var(--green-500)">Nusantara</span>
+          </a>
+          <ul class="nav-links">
+            <li><a href="#home">Beranda</a></li>
+            <li><a href="#services">Layanan</a></li>
+            <li><a href="#catalog">Katalog</a></li>
+            <li><a href="#about">Tentang</a></li>
+            <li><a href="#contact">Kontak</a></li>
+          </ul>
+          <div class="nav-right">
+            <button class="cart-btn" id="cartBtn" aria-label="Keranjang">
+              🛒 Keranjang
+              <span class="cart-count" id="cartCount" style="display: none"
+                >0</span
+              >
+            </button>
+            <button class="hamburger" id="hamburger" aria-label="Menu">
+              <span></span><span></span><span></span>
+            </button>
+          </div>
+        </div>
+        <div class="mobile-menu" id="mobileMenu">
+          <a href="#home">Beranda</a>
+          <a href="#services">Layanan</a>
+          <a href="#catalog">Katalog</a>
+          <a href="#about">Tentang</a>
+          <a href="#contact">Kontak</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ══════════ HERO ══════════ -->
+    <section id="home" class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-content">
+            <div class="hero-badge">✦ Mitra Penerbitan Terpercaya</div>
+            <h1>Terbitkan Buku Anda <em>Bersama Kami</em></h1>
+            <p>
+              Kami hadir untuk membantu para penulis Indonesia mewujudkan karya
+              terbaik mereka — dari naskah hingga buku yang siap dinikmati
+              pembaca di seluruh dunia.
+            </p>
+            <div class="hero-ctas">
+              <a href="#contact" class="btn-primary">Mulai Sekarang</a>
+              <a href="#catalog" class="btn-outline">Lihat Katalog</a>
+            </div>
+            <div class="hero-stats">
+              <div class="stat">
+                <div class="stat-num">500+</div>
+                <div class="stat-label">Buku Diterbitkan</div>
+              </div>
+              <div class="stat">
+                <div class="stat-num">1.2K</div>
+                <div class="stat-label">Penulis Puas</div>
+              </div>
+              <div class="stat">
+                <div class="stat-num">12Th</div>
+                <div class="stat-label">Pengalaman</div>
+              </div>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <div class="books-stack">
+              <div class="book-3d">Karya&nbsp;Agung Nusantara</div>
+              <div class="book-3d">Meraih&nbsp;Mimpi</div>
+              <div class="book-3d">Horizon Baru</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ SERVICES ══════════ -->
+    <section id="services">
+      <div class="container">
+        <div class="services-header reveal">
+          <div class="section-label">Layanan Kami</div>
+          <h2 class="section-title">
+            Semua yang Anda Butuhkan<br />dalam Satu Atap
+          </h2>
+          <p class="section-sub">
+            Dari naskah mentah hingga buku jadi, kami menyediakan layanan
+            penerbitan lengkap dengan tim profesional berpengalaman.
+          </p>
+        </div>
+        <div class="services-grid">
+          <div class="service-card reveal">
+            <div class="service-icon">✍️</div>
+            <h3>Editing & Proofreading</h3>
+            <p>
+              Penyuntingan profesional oleh editor berpengalaman untuk
+              memastikan naskah Anda sempurna dalam tata bahasa, gaya, dan alur.
+            </p>
+          </div>
+          <div class="service-card reveal">
+            <div class="service-icon">🎨</div>
+            <h3>Layout & Desain</h3>
+            <p>
+              Desain tata letak interior buku dan sampul yang menarik,
+              profesional, dan sesuai standar penerbitan nasional maupun
+              internasional.
+            </p>
+          </div>
+          <div class="service-card reveal">
+            <div class="service-icon">🔖</div>
+            <h3>Pendaftaran ISBN</h3>
+            <p>
+              Pengurusan ISBN resmi dari Perpustakaan Nasional RI agar buku Anda
+              tercatat secara legal dan dapat beredar di toko buku.
+            </p>
+          </div>
+          <div class="service-card reveal">
+            <div class="service-icon">🖨️</div>
+            <h3>Cetak Buku</h3>
+            <p>
+              Layanan cetak berkualitas tinggi dengan pilihan jenis kertas,
+              finishing, dan jumlah eksemplar yang fleksibel sesuai kebutuhan
+              Anda.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ CATALOG ══════════ -->
+    <section id="catalog">
+      <div class="container">
+        <div class="catalog-header reveal">
+          <div>
+            <div class="section-label">Katalog Buku</div>
+            <h2 class="section-title">Koleksi Pilihan Kami</h2>
+          </div>
+          <div class="catalog-filter">
+            <button class="filter-btn active" data-filter="all">Semua</button>
+            <button class="filter-btn" data-filter="sastra">Sastra</button>
+            <button class="filter-btn" data-filter="nonfiksi">Non-Fiksi</button>
+            <button class="filter-btn" data-filter="edukasi">Edukasi</button>
+          </div>
+        </div>
+        <div class="books-grid" id="booksGrid"></div>
+      </div>
+    </section>
+
+    <!-- ══════════ ABOUT ══════════ -->
+    <section id="about">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-visual reveal">
+            <div class="about-img-wrap">
+              <span class="about-pattern">📚</span>
+              <div
+                style="
+                  text-align: center;
+                  color: white;
+                  z-index: 1;
+                  position: relative;
+                "
+              >
+                <div
+                  style="
+                    font-family: var(--font-display);
+                    font-size: 3rem;
+                    font-weight: 700;
+                    opacity: 0.9;
+                  "
+                >
+                  12
+                </div>
+                <div
+                  style="
+                    font-size: 0.9rem;
+                    opacity: 0.7;
+                    letter-spacing: 0.05em;
+                  "
+                >
+                  TAHUN BERKARYA
+                </div>
+              </div>
+            </div>
+            <div class="about-stats-card">
+              <div class="stat-num" style="color: var(--green-600)">98%</div>
+              <div class="stat-label">Penulis Puas</div>
+            </div>
+          </div>
+          <div class="about-content reveal">
+            <div class="section-label">Tentang Kami</div>
+            <h2 class="section-title">
+              Dedikasi untuk Dunia Literasi Indonesia
+            </h2>
+            <p class="section-sub" style="margin-bottom: 24px">
+              Penerbit Nusantara berdiri sejak 2013 dengan misi memperkuat
+              ekosistem literasi Indonesia. Kami percaya setiap cerita berhak
+              untuk didengar dan setiap karya berhak untuk dihargai.
+            </p>
+            <ul class="about-features">
+              <li>
+                <div class="check-icon">✓</div>
+                <span
+                  >Tim editor dan desainer berpengalaman lebih dari 10 tahun di
+                  industri penerbitan</span
+                >
+              </li>
+              <li>
+                <div class="check-icon">✓</div>
+                <span
+                  >Proses transparan dari naskah masuk hingga buku siap edar,
+                  dengan laporan berkala</span
+                >
+              </li>
+              <li>
+                <div class="check-icon">✓</div>
+                <span
+                  >Jaringan distribusi ke lebih dari 500 toko buku di seluruh
+                  Indonesia dan platform digital</span
+                >
+              </li>
+              <li>
+                <div class="check-icon">✓</div>
+                <span
+                  >Royalti kompetitif dan transparan dengan sistem pelaporan
+                  penjualan real-time</span
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ CONTACT ══════════ -->
+    <section id="contact">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="contact-info reveal">
+            <div class="section-label">Hubungi Kami</div>
+            <h3>Siap Membantu Mewujudkan Karya Anda</h3>
+            <p>
+              Jangan ragu untuk menghubungi kami. Tim kami siap memberikan
+              konsultasi gratis seputar penerbitan buku Anda.
+            </p>
+            <div class="contact-detail">
+              <div class="contact-detail-icon">📍</div>
+              <span>Jl. Literasi No. 12, Menteng, Jakarta Pusat 10310</span>
+            </div>
+            <div class="contact-detail">
+              <div class="contact-detail-icon">📞</div>
+              <span>+62 21 1234 5678</span>
+            </div>
+            <div class="contact-detail">
+              <div class="contact-detail-icon">✉️</div>
+              <span>halo@penerbitnusantara.id</span>
+            </div>
+            <div class="contact-detail">
+              <div class="contact-detail-icon">🕐</div>
+              <span>Senin–Jumat, 08.00–17.00 WIB</span>
+            </div>
+          </div>
+          <div class="contact-form reveal">
+            <form id="contactForm">
+              <div class="form-group">
+                <label for="name">Nama Lengkap</label>
+                <input
+                  type="text"
+                  id="name"
+                  placeholder="Masukkan nama Anda"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="email">Alamat Email</label>
+                <input
+                  type="email"
+                  id="email"
+                  placeholder="nama@email.com"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="subject">Subjek</label>
+                <input
+                  type="text"
+                  id="subject"
+                  placeholder="Apa yang ingin Anda tanyakan?"
+                />
+              </div>
+              <div class="form-group">
+                <label for="message">Pesan</label>
+                <textarea
+                  id="message"
+                  placeholder="Ceritakan tentang naskah atau pertanyaan Anda..."
+                  required
+                ></textarea>
+              </div>
+              <button type="submit" class="form-submit">Kirim Pesan 📨</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ FOOTER ══════════ -->
+    <footer>
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a
+              class="logo"
+              href="#home"
+              style="color: white; margin-bottom: 14px"
+            >
+              <div class="logo-leaf">📖</div>
+              Penerbit Nusantara
+            </a>
+            <p>
+              Mitra terpercaya untuk para penulis Indonesia dalam mewujudkan
+              karya terbaik mereka sejak 2013.
+            </p>
+          </div>
+          <div class="footer-col">
+            <h4>Navigasi</h4>
+            <ul>
+              <li><a href="#home">Beranda</a></li>
+              <li><a href="#services">Layanan</a></li>
+              <li><a href="#catalog">Katalog</a></li>
+              <li><a href="#about">Tentang</a></li>
+              <li><a href="#contact">Kontak</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Layanan</h4>
+            <ul>
+              <li><a href="#">Editing</a></li>
+              <li><a href="#">Layout & Desain</a></li>
+              <li><a href="#">Pendaftaran ISBN</a></li>
+              <li><a href="#">Cetak Buku</a></li>
+              <li><a href="#">Distribusi</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Informasi</h4>
+            <ul>
+              <li><a href="#">Kebijakan Privasi</a></li>
+              <li><a href="#">Syarat & Ketentuan</a></li>
+              <li><a href="#">FAQ</a></li>
+              <li><a href="#">Blog</a></li>
+              <li><a href="#">Karir</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>© 2024 Penerbit Nusantara. Hak cipta dilindungi undang-undang.</p>
+          <div class="social-links">
+            <a class="social-link" href="#" aria-label="Instagram">📸</a>
+            <a class="social-link" href="#" aria-label="Facebook">👥</a>
+            <a class="social-link" href="#" aria-label="Twitter">🐦</a>
+            <a class="social-link" href="#" aria-label="YouTube">▶️</a>
+            <a class="social-link" href="#" aria-label="TikTok">🎵</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ══════════ CART DRAWER ══════════ -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <div class="cart-drawer" id="cartDrawer">
+      <div class="cart-header">
+        <h2>🛒 Keranjang Belanja</h2>
+        <button class="cart-close" id="cartClose">✕</button>
+      </div>
+      <div class="cart-items" id="cartItems"></div>
+      <div class="cart-footer" id="cartFooter" style="display: none">
+        <div class="cart-subtotal">
+          <span>Total Belanja</span>
+          <strong id="cartTotal">Rp 0</strong>
+        </div>
+        <button class="checkout-btn" onclick="checkout()">
+          Checkout Sekarang →
+        </button>
+      </div>
+    </div>
+
+    <!-- ══════════ TOAST ══════════ -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+      // ── DATA ──────────────────────────────────────────────
+      const books = [
+        {
+          id: 1,
+          title: "Layar Terkembang",
+          author: "Sutan Takdir Alisjahbana",
+          price: 89000,
+          category: "sastra",
+          color: "linear-gradient(145deg,#2d6a4f,#1b4332)",
+          emoji: "🌊",
+        },
+        {
+          id: 2,
+          title: "Atomic Habits",
+          author: "James Clear",
+          price: 125000,
+          category: "nonfiksi",
+          color: "linear-gradient(145deg,#4a4e69,#22223b)",
+          emoji: "⚛️",
+        },
+        {
+          id: 3,
+          title: "Matematika Dasar SMA",
+          author: "Dr. Budi Santoso",
+          price: 76000,
+          category: "edukasi",
+          color: "linear-gradient(145deg,#c77dff,#7b2d8b)",
+          emoji: "📐",
+        },
+        {
+          id: 4,
+          title: "Bumi Manusia",
+          author: "Pramoedya Ananta Toer",
+          price: 98000,
+          category: "sastra",
+          color: "linear-gradient(145deg,#e76f51,#ae3a1d)",
+          emoji: "🌏",
+        },
+        {
+          id: 5,
+          title: "Deep Work",
+          author: "Cal Newport",
+          price: 115000,
+          category: "nonfiksi",
+          color: "linear-gradient(145deg,#2b9348,#007f5f)",
+          emoji: "🧠",
+        },
+        {
+          id: 6,
+          title: "Fisika Kuantum",
+          author: "Prof. Andi Kurniawan",
+          price: 145000,
+          category: "edukasi",
+          color: "linear-gradient(145deg,#457b9d,#1d3557)",
+          emoji: "⚡",
+        },
+        {
+          id: 7,
+          title: "Perahu Kertas",
+          author: "Dee Lestari",
+          price: 88000,
+          category: "sastra",
+          color: "linear-gradient(145deg,#f4a261,#e76f51)",
+          emoji: "⛵",
+        },
+        {
+          id: 8,
+          title: "The Psychology of Money",
+          author: "Morgan Housel",
+          price: 132000,
+          category: "nonfiksi",
+          color: "linear-gradient(145deg,#606c38,#283618)",
+          emoji: "💰",
+        },
+      ];
+
+      let cart = [];
+      let activeFilter = "all";
+
+      // ── FORMAT CURRENCY ────────────────────────────────────
+      function formatRp(n) {
+        return "Rp " + n.toLocaleString("id-ID");
+      }
+
+      // ── RENDER BOOKS ───────────────────────────────────────
+      function renderBooks() {
+        const grid = document.getElementById("booksGrid");
+        const filtered =
+          activeFilter === "all"
+            ? books
+            : books.filter((b) => b.category === activeFilter);
+        grid.innerHTML = filtered
+          .map(
+            (book) => `
+    <div class="book-card reveal" data-id="${book.id}">
+      <div class="book-cover" style="background:${book.color}">
+        <div class="book-cover-text">${book.emoji}<br><br>${book.title}</div>
+      </div>
+      <div class="book-info">
+        <div class="book-category">${catLabel(book.category)}</div>
+        <div class="book-title">${book.title}</div>
+        <div class="book-author">— ${book.author}</div>
+        <div class="book-footer">
+          <div class="book-price">${formatRp(book.price)}</div>
+          <button class="add-cart-btn" onclick="addToCart(${book.id}, this)">+ Keranjang</button>
+        </div>
+      </div>
+    </div>
+  `,
+          )
+          .join("");
+        observeReveal();
+      }
+
+      function catLabel(c) {
+        return (
+          { sastra: "Sastra", nonfiksi: "Non-Fiksi", edukasi: "Edukasi" }[c] ||
+          c
+        );
+      }
+
+      // ── FILTER ────────────────────────────────────────────
+      document.querySelectorAll(".filter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document
+            .querySelectorAll(".filter-btn")
+            .forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          activeFilter = btn.dataset.filter;
+          renderBooks();
+        });
+      });
+
+      // ── CART ──────────────────────────────────────────────
+      function addToCart(id, btn) {
+        const book = books.find((b) => b.id === id);
+        const existing = cart.find((c) => c.id === id);
+        if (existing) {
+          existing.qty++;
+        } else {
+          cart.push({ ...book, qty: 1 });
+        }
+        updateCartUI();
+        btn.textContent = "✓ Ditambahkan";
+        btn.classList.add("added");
+        setTimeout(() => {
+          btn.textContent = "+ Keranjang";
+          btn.classList.remove("added");
+        }, 1500);
+        showToast(`"${book.title}" ditambahkan ke keranjang 🎉`);
+      }
+
+      function removeFromCart(id) {
+        cart = cart.filter((c) => c.id !== id);
+        updateCartUI();
+        renderCartItems();
+      }
+
+      function changeQty(id, delta) {
+        const item = cart.find((c) => c.id === id);
+        if (!item) return;
+        item.qty += delta;
+        if (item.qty <= 0) {
+          removeFromCart(id);
+          return;
+        }
+        updateCartUI();
+        renderCartItems();
+      }
+
+      function updateCartUI() {
+        const total = cart.reduce((s, c) => s + c.qty, 0);
+        const countEl = document.getElementById("cartCount");
+        countEl.textContent = total;
+        countEl.style.display = total > 0 ? "flex" : "none";
+        if (total > 0) {
+          countEl.classList.add("bounce");
+          setTimeout(() => countEl.classList.remove("bounce"), 400);
+        }
+        renderCartItems();
+      }
+
+      function renderCartItems() {
+        const el = document.getElementById("cartItems");
+        const footer = document.getElementById("cartFooter");
+        if (cart.length === 0) {
+          el.innerHTML = `<div class="cart-empty"><div class="empty-icon">🛒</div><p>Keranjang belanja Anda masih kosong.<br>Yuk, pilih buku favorit Anda!</p></div>`;
+          footer.style.display = "none";
+          return;
+        }
+        el.innerHTML = cart
+          .map(
+            (item) => `
+    <div class="cart-item">
+      <div class="cart-item-img" style="background:${item.color}">${item.emoji}</div>
+      <div class="cart-item-info">
+        <div class="cart-item-title">${item.title}</div>
+        <div class="cart-item-author">${item.author}</div>
+        <div class="cart-item-row">
+          <div class="cart-item-price">${formatRp(item.price * item.qty)}</div>
+          <div class="qty-ctrl">
+            <button class="qty-btn" onclick="changeQty(${item.id},-1)">−</button>
+            <span class="qty-num">${item.qty}</span>
+            <button class="qty-btn" onclick="changeQty(${item.id},1)">+</button>
+            <button class="cart-remove" onclick="removeFromCart(${item.id})">🗑</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  `,
+          )
+          .join("");
+        const totalPrice = cart.reduce((s, c) => s + c.price * c.qty, 0);
+        document.getElementById("cartTotal").textContent = formatRp(totalPrice);
+        footer.style.display = "block";
+      }
+
+      function openCart() {
+        document.getElementById("cartDrawer").classList.add("open");
+        document.getElementById("cartOverlay").classList.add("open");
+        document.body.style.overflow = "hidden";
+        renderCartItems();
+      }
+      function closeCart() {
+        document.getElementById("cartDrawer").classList.remove("open");
+        document.getElementById("cartOverlay").classList.remove("open");
+        document.body.style.overflow = "";
+      }
+
+      document.getElementById("cartBtn").addEventListener("click", openCart);
+      document.getElementById("cartClose").addEventListener("click", closeCart);
+      document
+        .getElementById("cartOverlay")
+        .addEventListener("click", closeCart);
+
+      function checkout() {
+        showToast("Fitur checkout akan segera hadir! 🚀");
+        closeCart();
+      }
+
+      // ── TOAST ─────────────────────────────────────────────
+      function showToast(msg) {
+        const t = document.getElementById("toast");
+        t.textContent = msg;
+        t.classList.add("show");
+        setTimeout(() => t.classList.remove("show"), 2800);
+      }
+
+      // ── NAVBAR SCROLL ─────────────────────────────────────
+      window.addEventListener("scroll", () => {
+        document
+          .getElementById("navbar")
+          .classList.toggle("scrolled", window.scrollY > 20);
+      });
+
+      // ── HAMBURGER ─────────────────────────────────────────
+      const ham = document.getElementById("hamburger");
+      const mob = document.getElementById("mobileMenu");
+      ham.addEventListener("click", () => {
+        ham.classList.toggle("open");
+        mob.classList.toggle("open");
+      });
+      mob.querySelectorAll("a").forEach((a) => {
+        a.addEventListener("click", () => {
+          ham.classList.remove("open");
+          mob.classList.remove("open");
+        });
+      });
+
+      // ── CONTACT FORM ──────────────────────────────────────
+      document
+        .getElementById("contactForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          const btn = this.querySelector(".form-submit");
+          btn.textContent = "Mengirim...";
+          btn.disabled = true;
+          setTimeout(() => {
+            btn.textContent = "✓ Pesan Terkirim!";
+            btn.style.background = "var(--green-400)";
+            this.reset();
+            showToast("Terima kasih! Kami akan segera menghubungi Anda 💚");
+            setTimeout(() => {
+              btn.textContent = "Kirim Pesan 📨";
+              btn.style.background = "";
+              btn.disabled = false;
+            }, 3000);
+          }, 1200);
+        });
+
+      // ── SCROLL REVEAL ─────────────────────────────────────
+      function observeReveal() {
+        const els = document.querySelectorAll(".reveal:not(.visible)");
+        const obs = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((e, i) => {
+              if (e.isIntersecting) {
+                setTimeout(() => e.target.classList.add("visible"), i * 80);
+                obs.unobserve(e.target);
+              }
+            });
+          },
+          { threshold: 0.1 },
+        );
+        els.forEach((el) => obs.observe(el));
+      }
+
+      // ── INIT ──────────────────────────────────────────────
+      renderBooks();
+      observeReveal();
+    </script>
+  </body>
+</html>
